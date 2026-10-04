@@ -1,0 +1,65 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Locally (Ubuntu)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-local/PiQtApp",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "CMake: build local"
+        },
+        {
+            "name": "Debug on Raspberry Pi: linuxfb",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/PiQtApp",
+            "args": ["-platform", "linuxfb"],
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "targetArchitecture": "arm64",
+            "preLaunchTask": "Deploy to Pi",
+            "customLaunchSetupCommands": [
+                {
+                    "text": "target remote | ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 gdbserver - /home/andrew/PiQtApp -platform linuxfb"
+                },
+                {
+                    "text": "set sysroot ${env:HOME}/rpi-sysroot"
+                }
+            ],
+            "launchCompleteCommand": "exec-run",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Debug on Raspberry Pi: eglfs",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/PiQtApp",
+            "args": ["-platform", "eglfs"],
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "targetArchitecture": "arm64",
+            "preLaunchTask": "Deploy to Pi",
+            "customLaunchSetupCommands": [
+                {
+                    "text": "target remote | ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 gdbserver - /home/andrew/PiQtApp -platform eglfs"
+                },
+                {
+                    "text": "set sysroot ${env:HOME}/rpi-sysroot"
+                }
+            ],
+            "launchCompleteCommand": "exec-run",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

@@ -1,0 +1,3 @@
+/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build/CMakeFiles/PiQtApp.dir
+/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build/CMakeFiles/edit_cache.dir
+/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build/CMakeFiles/rebuild_cache.dir
