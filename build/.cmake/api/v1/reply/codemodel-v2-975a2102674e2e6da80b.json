@@ -39,7 +39,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "PiQtApp::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-PiQtApp-Debug-00768c18b5e87b557880.json",
+					"jsonFile" : "target-PiQtApp-Debug-8f9fa4b20bc0142f5126.json",
 					"name" : "PiQtApp",
 					"projectIndex" : 0
 				}
@@ -49,8 +49,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build",
-		"source" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled"
+		"build" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build",
+		"source" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0"
 	},
 	"version" : 
 	{

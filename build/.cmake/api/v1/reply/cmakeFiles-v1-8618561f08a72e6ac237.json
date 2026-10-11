@@ -918,8 +918,8 @@
 	"kind" : "cmakeFiles",
 	"paths" : 
 	{
-		"build" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build",
-		"source" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled"
+		"build" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build",
+		"source" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0"
 	},
 	"version" : 
 	{

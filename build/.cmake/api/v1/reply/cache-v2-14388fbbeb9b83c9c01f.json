@@ -55,7 +55,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build"
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -92,22 +92,6 @@
 			],
 			"type" : "INTERNAL",
 			"value" : "3"
-		},
-		{
-			"name" : "CMAKE_COLOR_MAKEFILE",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Enable/Disable color output during build."
-				}
-			],
-			"type" : "BOOL",
-			"value" : "ON"
 		},
 		{
 			"name" : "CMAKE_COMMAND",
@@ -207,7 +191,19 @@
 				}
 			],
 			"type" : "STRING",
-			"value" : "-g"
+			"value" : "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g"
+		},
+		{
+			"name" : "CMAKE_CXX_FLAGS_DEBUG_INIT",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "No help, variable specified on the command line."
+				}
+			],
+			"type" : "STRING",
+			"value" : "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
 		},
 		{
 			"name" : "CMAKE_CXX_FLAGS_MINSIZEREL",
@@ -255,7 +251,19 @@
 				}
 			],
 			"type" : "STRING",
-			"value" : "-O2 -g -DNDEBUG"
+			"value" : "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -O2 -g -DNDEBUG"
+		},
+		{
+			"name" : "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "No help, variable specified on the command line."
+				}
+			],
+			"type" : "STRING",
+			"value" : "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
 		},
 		{
 			"name" : "CMAKE_DLLTOOL",
@@ -399,7 +407,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build/CMakeFiles/pkgRedirects"
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -411,7 +419,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "Unix Makefiles"
+			"value" : "Ninja"
 		},
 		{
 			"name" : "CMAKE_GENERATOR_INSTANCE",
@@ -471,7 +479,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled"
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0"
 		},
 		{
 			"name" : "CMAKE_INSTALL_BINDIR",
@@ -779,11 +787,11 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "Path to a program."
+					"value" : "Program used to build from build.ninja files."
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/usr/bin/gmake"
+			"value" : "/usr/bin/ninja"
 		},
 		{
 			"name" : "CMAKE_MODULE_LINKER_FLAGS",
@@ -1251,7 +1259,7 @@
 				}
 			],
 			"type" : "UNINITIALIZED",
-			"value" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/arm64-toolchain.cmake"
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/arm64-toolchain.cmake"
 		},
 		{
 			"name" : "CMAKE_UNAME",
@@ -1839,7 +1847,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build"
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build"
 		},
 		{
 			"name" : "PiQtApp_IS_TOP_LEVEL",
@@ -1863,7 +1871,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled"
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0"
 		},
 		{
 			"name" : "QT_ADDITIONAL_HOST_PACKAGES_PREFIX_PATH",
@@ -6435,6 +6443,18 @@
 				}
 			],
 			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_QML_GENERATE_QMLLS_INI",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "No help, variable specified on the command line."
+				}
+			],
+			"type" : "STRING",
 			"value" : "ON"
 		},
 		{

@@ -1,3 +1,4 @@
+#include <QFile>
 #include <QApplication>
 #include <QWidget>
 #include <QPushButton>
@@ -5,7 +6,29 @@
 #include <QPalette>
 #include <QColor>
 
+
+bool isRaspberryPi() {
+    QFile file("/proc/cpuinfo");
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        QTextStream in(&file);
+        QString content = in.readAll();
+        if (content.contains("Raspberry Pi", Qt::CaseInsensitive))
+            return true;
+    }
+    return false;
+}
+
 int main(int argc, char *argv[]) {
+// 1. Fallback to linuxfb if QT_QPA_PLATFORM isn't already set or passed via CLI
+    if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORM")
+    &&  isRaspberryPi()) {
+            qputenv("QT_QPA_PLATFORM", "linuxfb");
+        // If /dev/fb0 doesn't exist (like on your Ubuntu host), 
+        // it falls back to Qt's default desktop plugin (xcb/wayland).
+    }
+
+
     QApplication app(argc, argv);
 
     // 1. Create the root full-screen window

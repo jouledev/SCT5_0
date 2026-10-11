@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled
+CMAKE_SOURCE_DIR = /home/andrew/Develop/RaspPi/QtProjects/SCT5_0
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build-local
+CMAKE_BINARY_DIR = /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -81,14 +81,14 @@ clean: CMakeFiles/PiQtApp.dir/clean
 CMakeFiles/PiQtApp.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build-local/CMakeFiles --progress-num=1,2 "Built target PiQtApp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=1,2 "Built target PiQtApp"
 .PHONY : CMakeFiles/PiQtApp.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/PiQtApp.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build-local/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/PiQtApp.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build-local/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles 0
 .PHONY : CMakeFiles/PiQtApp.dir/rule
 
 # Convenience name for target.

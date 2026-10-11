@@ -1,4 +1,4 @@
-# Install script for directory: /home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled
+# Install script for directory: /home/andrew/Develop/RaspPi/QtProjects/SCT5_0
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/build-local/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

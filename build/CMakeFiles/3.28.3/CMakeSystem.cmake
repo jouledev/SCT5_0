@@ -3,7 +3,7 @@ set(CMAKE_HOST_SYSTEM_NAME "Linux")
 set(CMAKE_HOST_SYSTEM_VERSION "6.14.0-37-generic")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
 
-include("/home/andrew/Develop/RaspPi/QtProjects/Gemini-fueled/arm64-toolchain.cmake")
+include("/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/arm64-toolchain.cmake")
 
 set(CMAKE_SYSTEM "Linux")
 set(CMAKE_SYSTEM_NAME "Linux")
