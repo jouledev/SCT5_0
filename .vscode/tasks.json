@@ -37,7 +37,7 @@
         {
             "label": "Deploy to Pi",
             "type": "shell",
-            "command": "rsync -avz -e 'ssh -i /home/andrew/.ssh/rpi3' ${workspaceFolder}/build/PiQtApp andrew@192.168.1.193:/home/andrew/ && ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 'chmod +x /home/andrew/PiQtApp'",
+            "command": "rsync -avz -e 'ssh -i /home/andrew/.ssh/rpi3' ${workspaceFolder}/build/SCT5_0 andrew@192.168.1.193:/home/andrew/ && ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 'chmod +x /home/andrew/SCT5_0'",
             "dependsOn": [
                 "CMake: build"
             ],

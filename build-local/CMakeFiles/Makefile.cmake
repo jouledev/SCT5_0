@@ -151,5 +151,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
-  "CMakeFiles/PiQtApp.dir/DependInfo.cmake"
+  "CMakeFiles/SCT5_0.dir/DependInfo.cmake"
   )

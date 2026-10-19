@@ -23,7 +23,7 @@ int main(int argc, char *argv[]) {
 // 1. Fallback to linuxfb if QT_QPA_PLATFORM isn't already set or passed via CLI
     if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORM")
     &&  isRaspberryPi()) {
-            qputenv("QT_QPA_PLATFORM", "linuxfb");
+            qputenv("QT_QPA_PLATFORM", "eglfs");
         // If /dev/fb0 doesn't exist (like on your Ubuntu host), 
         // it falls back to Qt's default desktop plugin (xcb/wayland).
     }

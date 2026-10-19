@@ -11,7 +11,7 @@
 # =============================================================================
 
 # =============================================================================
-# Project: PiQtApp
+# Project: SCT5_0
 # Configurations: Debug
 # =============================================================================
 
@@ -41,38 +41,38 @@ include CMakeFiles/rules.ninja
 
 cmake_ninja_workdir = /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/
 # =============================================================================
-# Object build statements for EXECUTABLE target PiQtApp
+# Object build statements for EXECUTABLE target SCT5_0
 
 
 #############################################
-# Order-only phony target for PiQtApp
+# Order-only phony target for SCT5_0
 
-build cmake_object_order_depends_target_PiQtApp: phony || CMakeFiles/PiQtApp.dir
+build cmake_object_order_depends_target_SCT5_0: phony || CMakeFiles/SCT5_0.dir
 
-build CMakeFiles/PiQtApp.dir/main.cpp.o: CXX_COMPILER__PiQtApp_unscanned_Debug /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp || cmake_object_order_depends_target_PiQtApp
+build CMakeFiles/SCT5_0.dir/main.cpp.o: CXX_COMPILER__SCT5_0_unscanned_Debug /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp || cmake_object_order_depends_target_SCT5_0
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
-  DEP_FILE = CMakeFiles/PiQtApp.dir/main.cpp.o.d
+  DEP_FILE = CMakeFiles/SCT5_0.dir/main.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17
   INCLUDES = -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtWidgets -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6 -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtCore -isystem /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtGui
-  OBJECT_DIR = CMakeFiles/PiQtApp.dir
-  OBJECT_FILE_DIR = CMakeFiles/PiQtApp.dir
+  OBJECT_DIR = CMakeFiles/SCT5_0.dir
+  OBJECT_FILE_DIR = CMakeFiles/SCT5_0.dir
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target PiQtApp
+# Link build statements for EXECUTABLE target SCT5_0
 
 
 #############################################
-# Link the executable PiQtApp
+# Link the executable SCT5_0
 
-build PiQtApp: CXX_EXECUTABLE_LINKER__PiQtApp_Debug CMakeFiles/PiQtApp.dir/main.cpp.o | /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Widgets.so.6.8.2 /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Gui.so.6.8.2 /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libGLX.so /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libOpenGL.so /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Core.so.6.8.2
+build SCT5_0: CXX_EXECUTABLE_LINKER__SCT5_0_Debug CMakeFiles/SCT5_0.dir/main.cpp.o | /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Widgets.so.6.8.2 /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Gui.so.6.8.2 /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libGLX.so /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libOpenGL.so /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Core.so.6.8.2
   FLAGS = -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g
   LINK_LIBRARIES = /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Widgets.so.6.8.2  /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Gui.so.6.8.2  /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libGLX.so  /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libOpenGL.so  /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/libQt6Core.so.6.8.2
-  OBJECT_DIR = CMakeFiles/PiQtApp.dir
+  OBJECT_DIR = CMakeFiles/SCT5_0.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = PiQtApp
-  TARGET_PDB = PiQtApp.dbg
+  TARGET_FILE = SCT5_0
+  TARGET_PDB = SCT5_0.dbg
 
 
 #############################################
@@ -108,7 +108,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 #############################################
 # Folder: /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build
 
-build all: phony PiQtApp
+build all: phony SCT5_0
 
 # =============================================================================
 # Built-in targets

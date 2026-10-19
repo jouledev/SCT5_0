@@ -5,7 +5,7 @@
             "name": "Debug Locally (Ubuntu)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build-local/PiQtApp",
+            "program": "${workspaceFolder}/build-local/SCT5_0",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -22,37 +22,17 @@
             "preLaunchTask": "CMake: build local"
         },
         {
-            "name": "Debug on Raspberry Pi: linuxfb",
+            "name": "Debug on Raspberry Pi",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/PiQtApp",
-            "args": ["-platform", "linuxfb"],
+            "program": "${workspaceFolder}/build/SCT5_0",
+            //"args": ["-platform", "linuxfb"],
             "miDebuggerPath": "/usr/bin/gdb-multiarch",
             "targetArchitecture": "arm64",
             "preLaunchTask": "Deploy to Pi",
             "customLaunchSetupCommands": [
                 {
-                    "text": "target remote | ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 gdbserver - /home/andrew/PiQtApp -platform linuxfb"
-                },
-                {
-                    "text": "set sysroot ${env:HOME}/rpi-sysroot"
-                }
-            ],
-            "launchCompleteCommand": "exec-run",
-            "cwd": "${workspaceFolder}"
-        },
-        {
-            "name": "Debug on Raspberry Pi: eglfs",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/build/PiQtApp",
-            "args": ["-platform", "eglfs"],
-            "miDebuggerPath": "/usr/bin/gdb-multiarch",
-            "targetArchitecture": "arm64",
-            "preLaunchTask": "Deploy to Pi",
-            "customLaunchSetupCommands": [
-                {
-                    "text": "target remote | ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 gdbserver - /home/andrew/PiQtApp -platform eglfs"
+                    "text": "target remote | ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 gdbserver - /home/andrew/SCT5_0"
                 },
                 {
                     "text": "set sysroot ${env:HOME}/rpi-sysroot"
@@ -61,5 +41,25 @@
             "launchCompleteCommand": "exec-run",
             "cwd": "${workspaceFolder}"
         }
+        // {
+        //     "name": "Debug on Raspberry Pi: eglfs",
+        //     "type": "cppdbg",
+        //     "request": "launch",
+        //     "program": "${workspaceFolder}/build/SCT5_0",
+        //     //"args": ["-platform", "eglfs"],
+        //     "miDebuggerPath": "/usr/bin/gdb-multiarch",
+        //     "targetArchitecture": "arm64",
+        //     "preLaunchTask": "Deploy to Pi",
+        //     "customLaunchSetupCommands": [
+        //         {
+        //             "text": "target remote | ssh -i /home/andrew/.ssh/rpi3 andrew@192.168.1.193 gdbserver - /home/andrew/SCT5_0"
+        //         },
+        //         {
+        //             "text": "set sysroot ${env:HOME}/rpi-sysroot"
+        //         }
+        //     ],
+        //     "launchCompleteCommand": "exec-run",
+        //     "cwd": "${workspaceFolder}"
+        // }
     ]
 }

@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "PiQtApp"
+			"path" : "SCT5_0"
 		}
 	],
 	"backtrace" : 1,
@@ -247,7 +247,7 @@
 			}
 		}
 	],
-	"id" : "PiQtApp::@6890427a1f51a3e7e1df",
+	"id" : "SCT5_0::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
@@ -292,8 +292,8 @@
 			"path" : "/home/andrew/rpi-sysroot"
 		}
 	},
-	"name" : "PiQtApp",
-	"nameOnDisk" : "PiQtApp",
+	"name" : "SCT5_0",
+	"nameOnDisk" : "SCT5_0",
 	"paths" : 
 	{
 		"build" : ".",

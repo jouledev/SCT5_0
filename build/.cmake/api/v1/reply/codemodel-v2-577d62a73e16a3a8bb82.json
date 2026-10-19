@@ -27,7 +27,7 @@
 					[
 						0
 					],
-					"name" : "PiQtApp",
+					"name" : "SCT5_0",
 					"targetIndexes" : 
 					[
 						0
@@ -38,9 +38,9 @@
 			[
 				{
 					"directoryIndex" : 0,
-					"id" : "PiQtApp::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-PiQtApp-Debug-8f9fa4b20bc0142f5126.json",
-					"name" : "PiQtApp",
+					"id" : "SCT5_0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-SCT5_0-Debug-7fae66db3d69f4d0f6df.json",
+					"name" : "SCT5_0",
 					"projectIndex" : 0
 				}
 			]

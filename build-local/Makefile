@@ -117,24 +117,24 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named PiQtApp
+# Target rules for targets named SCT5_0
 
 # Build rule for target.
-PiQtApp: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 PiQtApp
-.PHONY : PiQtApp
+SCT5_0: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SCT5_0
+.PHONY : SCT5_0
 
 # fast build rule for target.
-PiQtApp/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/build
-.PHONY : PiQtApp/fast
+SCT5_0/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/build
+.PHONY : SCT5_0/fast
 
 main.o: main.cpp.o
 .PHONY : main.o
 
 # target to build an object file
 main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/main.cpp.o
 .PHONY : main.cpp.o
 
 main.i: main.cpp.i
@@ -142,7 +142,7 @@ main.i: main.cpp.i
 
 # target to preprocess a source file
 main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/main.cpp.i
 .PHONY : main.cpp.i
 
 main.s: main.cpp.s
@@ -150,7 +150,7 @@ main.s: main.cpp.s
 
 # target to generate assembly for a file
 main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/main.cpp.s
 .PHONY : main.cpp.s
 
 # Help Target
@@ -161,7 +161,7 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... PiQtApp"
+	@echo "... SCT5_0"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"

@@ -979,7 +979,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "PiQtApp"
+			"value" : "SCT5_0"
 		},
 		{
 			"name" : "CMAKE_RANLIB",
@@ -6552,6 +6552,42 @@
 			],
 			"type" : "PATH",
 			"value" : "/home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/cmake/Qt6Widgets"
+		},
+		{
+			"name" : "SCT5_0_BINARY_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build"
+		},
+		{
+			"name" : "SCT5_0_IS_TOP_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "ON"
+		},
+		{
+			"name" : "SCT5_0_SOURCE_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0"
 		},
 		{
 			"name" : "Vulkan_GLSLANG_VALIDATOR_EXECUTABLE",

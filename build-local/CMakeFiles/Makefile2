@@ -63,7 +63,7 @@ CMAKE_BINARY_DIR = /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
-all: CMakeFiles/PiQtApp.dir/all
+all: CMakeFiles/SCT5_0.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -71,34 +71,34 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
-clean: CMakeFiles/PiQtApp.dir/clean
+clean: CMakeFiles/SCT5_0.dir/clean
 .PHONY : clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/PiQtApp.dir
+# Target rules for target CMakeFiles/SCT5_0.dir
 
 # All Build rule for target.
-CMakeFiles/PiQtApp.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=1,2 "Built target PiQtApp"
-.PHONY : CMakeFiles/PiQtApp.dir/all
+CMakeFiles/SCT5_0.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=1,2 "Built target SCT5_0"
+.PHONY : CMakeFiles/SCT5_0.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/PiQtApp.dir/rule: cmake_check_build_system
+CMakeFiles/SCT5_0.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles 2
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/PiQtApp.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/SCT5_0.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles 0
-.PHONY : CMakeFiles/PiQtApp.dir/rule
+.PHONY : CMakeFiles/SCT5_0.dir/rule
 
 # Convenience name for target.
-PiQtApp: CMakeFiles/PiQtApp.dir/rule
-.PHONY : PiQtApp
+SCT5_0: CMakeFiles/SCT5_0.dir/rule
+.PHONY : SCT5_0
 
 # clean rule for target.
-CMakeFiles/PiQtApp.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/PiQtApp.dir/build.make CMakeFiles/PiQtApp.dir/clean
-.PHONY : CMakeFiles/PiQtApp.dir/clean
+CMakeFiles/SCT5_0.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/clean
+.PHONY : CMakeFiles/SCT5_0.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

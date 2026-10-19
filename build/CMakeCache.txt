@@ -169,7 +169,7 @@ CMAKE_PROJECT_DESCRIPTION:STATIC=
 CMAKE_PROJECT_HOMEPAGE_URL:STATIC=
 
 //Value Computed by CMake
-CMAKE_PROJECT_NAME:STATIC=PiQtApp
+CMAKE_PROJECT_NAME:STATIC=SCT5_0
 
 //Path to a program.
 CMAKE_RANLIB:FILEPATH=/usr/bin/aarch64-linux-gnu-ranlib
@@ -323,6 +323,15 @@ Qt6WidgetsTools_DIR:PATH=/home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/cmak
 
 //The directory containing a CMake configuration file for Qt6Widgets.
 Qt6Widgets_DIR:PATH=/home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/cmake/Qt6Widgets
+
+//Value Computed by CMake
+SCT5_0_BINARY_DIR:STATIC=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build
+
+//Value Computed by CMake
+SCT5_0_IS_TOP_LEVEL:STATIC=ON
+
+//Value Computed by CMake
+SCT5_0_SOURCE_DIR:STATIC=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0
 
 //Path to a program.
 Vulkan_GLSLANG_VALIDATOR_EXECUTABLE:FILEPATH=Vulkan_GLSLANG_VALIDATOR_EXECUTABLE-NOTFOUND
