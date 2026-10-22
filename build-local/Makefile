@@ -129,6 +129,56 @@ SCT5_0/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/build
 .PHONY : SCT5_0/fast
 
+#=============================================================================
+# Target rules for targets named SCT5_0_autogen_timestamp_deps
+
+# Build rule for target.
+SCT5_0_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SCT5_0_autogen_timestamp_deps
+.PHONY : SCT5_0_autogen_timestamp_deps
+
+# fast build rule for target.
+SCT5_0_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0_autogen_timestamp_deps.dir/build.make CMakeFiles/SCT5_0_autogen_timestamp_deps.dir/build
+.PHONY : SCT5_0_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named SCT5_0_autogen
+
+# Build rule for target.
+SCT5_0_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SCT5_0_autogen
+.PHONY : SCT5_0_autogen
+
+# fast build rule for target.
+SCT5_0_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0_autogen.dir/build.make CMakeFiles/SCT5_0_autogen.dir/build
+.PHONY : SCT5_0_autogen/fast
+
+SCT5_0_autogen/mocs_compilation.o: SCT5_0_autogen/mocs_compilation.cpp.o
+.PHONY : SCT5_0_autogen/mocs_compilation.o
+
+# target to build an object file
+SCT5_0_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o
+.PHONY : SCT5_0_autogen/mocs_compilation.cpp.o
+
+SCT5_0_autogen/mocs_compilation.i: SCT5_0_autogen/mocs_compilation.cpp.i
+.PHONY : SCT5_0_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+SCT5_0_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.i
+.PHONY : SCT5_0_autogen/mocs_compilation.cpp.i
+
+SCT5_0_autogen/mocs_compilation.s: SCT5_0_autogen/mocs_compilation.cpp.s
+.PHONY : SCT5_0_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+SCT5_0_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.s
+.PHONY : SCT5_0_autogen/mocs_compilation.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -153,6 +203,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+settingsform.o: settingsform.cpp.o
+.PHONY : settingsform.o
+
+# target to build an object file
+settingsform.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/settingsform.cpp.o
+.PHONY : settingsform.cpp.o
+
+settingsform.i: settingsform.cpp.i
+.PHONY : settingsform.i
+
+# target to preprocess a source file
+settingsform.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/settingsform.cpp.i
+.PHONY : settingsform.cpp.i
+
+settingsform.s: settingsform.cpp.s
+.PHONY : settingsform.s
+
+# target to generate assembly for a file
+settingsform.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SCT5_0.dir/build.make CMakeFiles/SCT5_0.dir/settingsform.cpp.s
+.PHONY : settingsform.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -161,10 +235,18 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... SCT5_0_autogen"
+	@echo "... SCT5_0_autogen_timestamp_deps"
 	@echo "... SCT5_0"
+	@echo "... SCT5_0_autogen/mocs_compilation.o"
+	@echo "... SCT5_0_autogen/mocs_compilation.i"
+	@echo "... SCT5_0_autogen/mocs_compilation.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... settingsform.o"
+	@echo "... settingsform.i"
+	@echo "... settingsform.s"
 .PHONY : help
 
 

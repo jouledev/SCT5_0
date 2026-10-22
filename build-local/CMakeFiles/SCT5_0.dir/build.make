@@ -69,10 +69,31 @@ include CMakeFiles/SCT5_0.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/SCT5_0.dir/flags.make
 
+SCT5_0_autogen/timestamp: /usr/lib/qt6/libexec/moc
+SCT5_0_autogen/timestamp: /usr/lib/qt6/libexec/uic
+SCT5_0_autogen/timestamp: CMakeFiles/SCT5_0.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target SCT5_0"
+	/usr/bin/cmake -E cmake_autogen /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles/SCT5_0_autogen.dir/AutogenInfo.json ""
+	/usr/bin/cmake -E touch /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/SCT5_0_autogen/timestamp
+
+CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o: CMakeFiles/SCT5_0.dir/flags.make
+CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o: SCT5_0_autogen/mocs_compilation.cpp
+CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o: CMakeFiles/SCT5_0.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o -MF CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/SCT5_0_autogen/mocs_compilation.cpp
+
+CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/SCT5_0_autogen/mocs_compilation.cpp > CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.i
+
+CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/SCT5_0_autogen/mocs_compilation.cpp -o CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.s
+
 CMakeFiles/SCT5_0.dir/main.cpp.o: CMakeFiles/SCT5_0.dir/flags.make
 CMakeFiles/SCT5_0.dir/main.cpp.o: /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp
 CMakeFiles/SCT5_0.dir/main.cpp.o: CMakeFiles/SCT5_0.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/SCT5_0.dir/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/SCT5_0.dir/main.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SCT5_0.dir/main.cpp.o -MF CMakeFiles/SCT5_0.dir/main.cpp.o.d -o CMakeFiles/SCT5_0.dir/main.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp
 
 CMakeFiles/SCT5_0.dir/main.cpp.i: cmake_force
@@ -83,14 +104,32 @@ CMakeFiles/SCT5_0.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SCT5_0.dir/main.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp -o CMakeFiles/SCT5_0.dir/main.cpp.s
 
+CMakeFiles/SCT5_0.dir/settingsform.cpp.o: CMakeFiles/SCT5_0.dir/flags.make
+CMakeFiles/SCT5_0.dir/settingsform.cpp.o: /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/settingsform.cpp
+CMakeFiles/SCT5_0.dir/settingsform.cpp.o: CMakeFiles/SCT5_0.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/SCT5_0.dir/settingsform.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SCT5_0.dir/settingsform.cpp.o -MF CMakeFiles/SCT5_0.dir/settingsform.cpp.o.d -o CMakeFiles/SCT5_0.dir/settingsform.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/settingsform.cpp
+
+CMakeFiles/SCT5_0.dir/settingsform.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/SCT5_0.dir/settingsform.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/settingsform.cpp > CMakeFiles/SCT5_0.dir/settingsform.cpp.i
+
+CMakeFiles/SCT5_0.dir/settingsform.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SCT5_0.dir/settingsform.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/settingsform.cpp -o CMakeFiles/SCT5_0.dir/settingsform.cpp.s
+
 # Object files for target SCT5_0
 SCT5_0_OBJECTS = \
-"CMakeFiles/SCT5_0.dir/main.cpp.o"
+"CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o" \
+"CMakeFiles/SCT5_0.dir/main.cpp.o" \
+"CMakeFiles/SCT5_0.dir/settingsform.cpp.o"
 
 # External object files for target SCT5_0
 SCT5_0_EXTERNAL_OBJECTS =
 
+SCT5_0: CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o
 SCT5_0: CMakeFiles/SCT5_0.dir/main.cpp.o
+SCT5_0: CMakeFiles/SCT5_0.dir/settingsform.cpp.o
 SCT5_0: CMakeFiles/SCT5_0.dir/build.make
 SCT5_0: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 SCT5_0: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
@@ -98,7 +137,7 @@ SCT5_0: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 SCT5_0: /usr/lib/x86_64-linux-gnu/libGLX.so
 SCT5_0: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 SCT5_0: CMakeFiles/SCT5_0.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable SCT5_0"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable SCT5_0"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/SCT5_0.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -109,7 +148,7 @@ CMakeFiles/SCT5_0.dir/clean:
 	$(CMAKE_COMMAND) -P CMakeFiles/SCT5_0.dir/cmake_clean.cmake
 .PHONY : CMakeFiles/SCT5_0.dir/clean
 
-CMakeFiles/SCT5_0.dir/depend:
+CMakeFiles/SCT5_0.dir/depend: SCT5_0_autogen/timestamp
 	cd /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/andrew/Develop/RaspPi/QtProjects/SCT5_0 /home/andrew/Develop/RaspPi/QtProjects/SCT5_0 /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build-local/CMakeFiles/SCT5_0.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/SCT5_0.dir/depend
 

@@ -1,8 +1,20 @@
 [
 {
   "directory": "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build",
-  "command": "/usr/bin/aarch64-linux-gnu-g++ --sysroot=/home/andrew/rpi-sysroot -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtWidgets -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6 -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtCore -isystem /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtGui -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles/SCT5_0.dir/main.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp",
+  "command": "/usr/bin/aarch64-linux-gnu-g++ --sysroot=/home/andrew/rpi-sysroot -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/SCT5_0_autogen/include -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtWidgets -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6 -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtCore -isystem /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtGui -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/SCT5_0_autogen/mocs_compilation.cpp",
+  "file": "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/SCT5_0_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/SCT5_0.dir/SCT5_0_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build",
+  "command": "/usr/bin/aarch64-linux-gnu-g++ --sysroot=/home/andrew/rpi-sysroot -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/SCT5_0_autogen/include -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtWidgets -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6 -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtCore -isystem /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtGui -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles/SCT5_0.dir/main.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp",
   "file": "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/main.cpp",
   "output": "CMakeFiles/SCT5_0.dir/main.cpp.o"
+},
+{
+  "directory": "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build",
+  "command": "/usr/bin/aarch64-linux-gnu-g++ --sysroot=/home/andrew/rpi-sysroot -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/SCT5_0_autogen/include -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtWidgets -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6 -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtCore -isystem /home/andrew/rpi-sysroot/usr/lib/aarch64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /home/andrew/rpi-sysroot/usr/include/aarch64-linux-gnu/qt6/QtGui -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles/SCT5_0.dir/settingsform.cpp.o -c /home/andrew/Develop/RaspPi/QtProjects/SCT5_0/settingsform.cpp",
+  "file": "/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/settingsform.cpp",
+  "output": "CMakeFiles/SCT5_0.dir/settingsform.cpp.o"
 }
 ]

@@ -230,8 +230,8 @@ CMAKE_STRIP:FILEPATH=/usr/bin/aarch64-linux-gnu-strip
 //Path to a program.
 CMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND
 
-//No help, variable specified on the command line.
-CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/arm64-toolchain.cmake
+//The CMake toolchain file
+CMAKE_TOOLCHAIN_FILE:FILEPATH=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/arm64-toolchain.cmake
 
 //If this value is on, makefiles will be generated without the
 // .SILENT directive, and all commands will be echoed to the console
@@ -280,15 +280,6 @@ PKG_CONFIG_ARGN:STRING=
 
 //pkg-config executable
 PKG_CONFIG_EXECUTABLE:FILEPATH=PKG_CONFIG_EXECUTABLE-NOTFOUND
-
-//Value Computed by CMake
-PiQtApp_BINARY_DIR:STATIC=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build
-
-//Value Computed by CMake
-PiQtApp_IS_TOP_LEVEL:STATIC=ON
-
-//Value Computed by CMake
-PiQtApp_SOURCE_DIR:STATIC=/home/andrew/Develop/RaspPi/QtProjects/SCT5_0
 
 //Additional directories where find(Qt6 ...) host Qt components
 // are searched
