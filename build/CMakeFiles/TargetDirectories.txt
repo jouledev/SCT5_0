@@ -1,5 +1,0 @@
-/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/CMakeFiles/SCT5_0.dir
-/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/CMakeFiles/edit_cache.dir
-/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/CMakeFiles/rebuild_cache.dir
-/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/CMakeFiles/SCT5_0_autogen_timestamp_deps.dir
-/home/andrew/Develop/RaspPi/QtProjects/SCT5_0/build/CMakeFiles/SCT5_0_autogen.dir
