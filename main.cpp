@@ -5,6 +5,7 @@
 #include <QVBoxLayout>
 #include <QPalette>
 #include <QColor>
+#include "settingsform.h" // Include your Qt Designer generated form header
 
 
 bool isRaspberryPi() {
@@ -28,7 +29,6 @@ int main(int argc, char *argv[]) {
         // it falls back to Qt's default desktop plugin (xcb/wayland).
     }
 
-
     QApplication app(argc, argv);
 
     // 1. Create the root full-screen window
@@ -38,16 +38,39 @@ int main(int argc, char *argv[]) {
     // 2. Set an explicit solid grey background (fixes mouse cursor artifacts)
     mainWindow.setAutoFillBackground(true);
     QPalette palette = mainWindow.palette();
-    palette.setColor(QPalette::Window, QColor(60, 60, 60)); // Dark grey background
+    palette.setColor(QPalette::Window, QColor(60, 120, 60)); // Dark grey background
     mainWindow.setPalette(palette);
 
     // 3. Create the two buttons
-    QPushButton *dummyButton = new QPushButton("Does Nothing", &mainWindow);
+    QPushButton *settingsButton = new QPushButton("Open Settings", &mainWindow);
     QPushButton *exitButton = new QPushButton("Exit Application", &mainWindow);
 
     // Give the buttons a explicit size so they look good on screen
-    dummyButton->setFixedSize(250, 60);
+    settingsButton->setFixedSize(250, 60);
     exitButton->setFixedSize(250, 60);
+
+    // 4. Connect settings button to spawn your UI form cleanly on the heap
+    QObject::connect(settingsButton, &QPushButton::clicked, [&mainWindow]() {
+        settingsform *settingsDialog = new settingsform(&mainWindow);
+        
+        // Automatically free memory when the window is closed
+        settingsDialog->setAttribute(Qt::WA_DeleteOnClose);
+        
+        // Make it modal so clicks are trapped on this form until closed
+        settingsDialog->setWindowModality(Qt::ApplicationModal);
+
+        // Set a proper dialog size (e.g., 600x400 pixels)
+        settingsDialog->resize(600, 400);
+        
+        // Center it precisely on top of your mainWindow
+        settingsDialog->move(
+            (mainWindow.width() - settingsDialog->width()) / 2,
+            (mainWindow.height() - settingsDialog->height()) / 2
+        );
+        
+        // Show the form
+        settingsDialog->show();
+    }); 
 
     // 4. Connect the exit button directly to Qt's event loop quit method
     QObject::connect(exitButton, &QPushButton::clicked, &app, &QCoreApplication::quit);
@@ -55,7 +78,7 @@ int main(int argc, char *argv[]) {
     // 5. Arrange the buttons vertically in the center of the screen
     QVBoxLayout *layout = new QVBoxLayout(&mainWindow);
     layout->addStretch();               // Push content toward center from top
-    layout->addWidget(dummyButton, 0, Qt::AlignCenter);
+    layout->addWidget(settingsButton, 0, Qt::AlignCenter);
     layout->addSpacing(20);             // Space between buttons
     layout->addWidget(exitButton, 0, Qt::AlignCenter);
     layout->addStretch();               // Push content toward center from bottom

@@ -43,6 +43,8 @@ set_property(TARGET Qt6::rcc PROPERTY IMPORTED_LOCATION /usr/lib/qt6/libexec/rcc
 
 add_executable(SCT5_0
     main.cpp
+    basedialog.h
+    basedialog.cpp
     settingsform.h
     settingsform.cpp
     settingsform.ui

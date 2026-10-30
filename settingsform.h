@@ -1,21 +1,17 @@
-#ifndef SETTINGSFORM_H
-#define SETTINGSFORM_H
+#pragma once
+#include "basedialog.h"
 
-#include <QWidget>
-
+// Forward declare the UI namespace generated from settingsform.ui
 namespace Ui {
 class settingsform;
 }
 
-class settingsform : public QWidget {
+class settingsform : public basedialog {
     Q_OBJECT
-
 public:
     explicit settingsform(QWidget *parent = nullptr);
     ~settingsform();
 
-private:
+    private:
     Ui::settingsform *ui;
 };
-
-#endif
