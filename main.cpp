@@ -5,6 +5,7 @@
 #include <QVBoxLayout>
 #include <QPalette>
 #include <QColor>
+#include "ui.h"
 #include "settingsform.h" // Include your Qt Designer generated form header
 
 
@@ -31,27 +32,19 @@ int main(int argc, char *argv[]) {
 
     QApplication app(argc, argv);
 
-    // 1. Create the root full-screen window
-    QWidget mainWindow;
-    mainWindow.setWindowTitle("Pi Qt Application");
-
-    // 2. Set an explicit solid grey background (fixes mouse cursor artifacts)
-    mainWindow.setAutoFillBackground(true);
-    QPalette palette = mainWindow.palette();
-    palette.setColor(QPalette::Window, QColor(60, 120, 60)); // Dark grey background
-    mainWindow.setPalette(palette);
+    std::unique_ptr<QWidget> poMainDesktop = ui::createMainDestop();
 
     // 3. Create the two buttons
-    QPushButton *settingsButton = new QPushButton("Open Settings", &mainWindow);
-    QPushButton *exitButton = new QPushButton("Exit Application", &mainWindow);
+    QPushButton *settingsButton = new QPushButton("Open Settings", poMainDesktop.get());
+    QPushButton *exitButton = new QPushButton("Exit Application", poMainDesktop.get());
 
     // Give the buttons a explicit size so they look good on screen
     settingsButton->setFixedSize(250, 60);
     exitButton->setFixedSize(250, 60);
 
     // 4. Connect settings button to spawn your UI form cleanly on the heap
-    QObject::connect(settingsButton, &QPushButton::clicked, [&mainWindow]() {
-        settingsform *settingsDialog = new settingsform(&mainWindow);
+    QObject::connect(settingsButton, &QPushButton::clicked, [&poMainDesktop]() {
+        settingsform *settingsDialog = new settingsform(poMainDesktop.get());
         
         // Automatically free memory when the window is closed
         settingsDialog->setAttribute(Qt::WA_DeleteOnClose);
@@ -64,8 +57,8 @@ int main(int argc, char *argv[]) {
         
         // Center it precisely on top of your mainWindow
         settingsDialog->move(
-            (mainWindow.width() - settingsDialog->width()) / 2,
-            (mainWindow.height() - settingsDialog->height()) / 2
+            (poMainDesktop->width() - settingsDialog->width()) / 2,
+            (poMainDesktop->height() - settingsDialog->height()) / 2
         );
         
         // Show the form
@@ -76,7 +69,7 @@ int main(int argc, char *argv[]) {
     QObject::connect(exitButton, &QPushButton::clicked, &app, &QCoreApplication::quit);
 
     // 5. Arrange the buttons vertically in the center of the screen
-    QVBoxLayout *layout = new QVBoxLayout(&mainWindow);
+    QVBoxLayout *layout = new QVBoxLayout(poMainDesktop.get());
     layout->addStretch();               // Push content toward center from top
     layout->addWidget(settingsButton, 0, Qt::AlignCenter);
     layout->addSpacing(20);             // Space between buttons
@@ -84,12 +77,12 @@ int main(int argc, char *argv[]) {
     layout->addStretch();               // Push content toward center from bottom
 
     // 6. Display full-screen and run
-    mainWindow.showFullScreen();
+    poMainDesktop->showFullScreen();
 
     int result = app.exec();
 
     // After app.exec() finishes (when quit is called):
-    mainWindow.hide();
+    poMainDesktop->hide();
     app.processEvents(); // Flush remaining UI paint events to screen
 
     return result;
