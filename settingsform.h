@@ -1,12 +1,12 @@
 #pragma once
-#include "basedialog.h"
+#include "baseDialog.h"
 
 // Forward declare the UI namespace generated from settingsform.ui
 namespace Ui {
 class settingsform;
 }
 
-class settingsform : public basedialog {
+class settingsform : public baseDialog {
     Q_OBJECT
 public:
     explicit settingsform(QWidget *parent = nullptr);

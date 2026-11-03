@@ -6,10 +6,10 @@
 #include <QLabel>
 #include <QPushButton>
 
-class basedialog : public QWidget {
+class baseDialog : public QWidget {
     Q_OBJECT
 public:
-    explicit basedialog(const QString &title, QWidget *parent = nullptr);
+    explicit baseDialog(const QString &title, QWidget *parent = nullptr);
     
     // Protected so derived dialogs can add their specific widgets here
     QVBoxLayout *contentLayout;

@@ -1,9 +1,12 @@
-#include "basedialog.h"
+#include "baseDialog.h"
 
-basedialog::basedialog(const QString &title, QWidget *parent) : QWidget(parent) {
+baseDialog::baseDialog(const QString &title, QWidget *parent) : QWidget(parent) {
+    // Ensures custom widgets honor background color styles on embedded backends
+    this->setAttribute(Qt::WA_StyledBackground, true);
+
     // Set fixed or default dialog styling for the whole card
     this->setStyleSheet(
-        "basedialog {"
+        "baseDialog {"
         "   background-color: #2b2b2b;"
         "   color: #ffffff;"
         "   border: 1px solid #555555;"
