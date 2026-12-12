@@ -42,6 +42,8 @@ set_property(TARGET Qt6::rcc PROPERTY IMPORTED_LOCATION /usr/lib/qt6/libexec/rcc
 # ----------------------------------------------------------
 
 add_executable(SCT5_0
+    utils.h
+    utils.cpp
     ui.h
     ui.cpp
     main.cpp

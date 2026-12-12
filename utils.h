@@ -1,0 +1,3 @@
+#pragma ONCE
+
+bool isRaspberryPi();

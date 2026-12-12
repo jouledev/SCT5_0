@@ -5,21 +5,11 @@
 #include <QVBoxLayout>
 #include <QPalette>
 #include <QColor>
+
+#include "utils.h"
 #include "ui.h"
 #include "settingsform.h" // Include your Qt Designer generated form header
 
-
-bool isRaspberryPi() {
-    QFile file("/proc/cpuinfo");
-    if (file.open(QIODevice::ReadOnly | QIODevice::Text))
-    {
-        QTextStream in(&file);
-        QString content = in.readAll();
-        if (content.contains("Raspberry Pi", Qt::CaseInsensitive))
-            return true;
-    }
-    return false;
-}
 
 int main(int argc, char *argv[]) {
 // 1. Fallback to linuxfb if QT_QPA_PLATFORM isn't already set or passed via CLI
@@ -80,8 +70,6 @@ int main(int argc, char *argv[]) {
     poMainDesktop->showFullScreen();
 
     int result = app.exec();
-
-    // After app.exec() finishes (when quit is called):
     poMainDesktop->hide();
     app.processEvents(); // Flush remaining UI paint events to screen
 
