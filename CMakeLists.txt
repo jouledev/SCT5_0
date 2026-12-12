@@ -52,6 +52,8 @@ endif()
 # ----------------------------------------------------------------------------
 
 add_executable(SCT5_0
+    utils.h
+    utils.cpp
     ui.h
     ui.cpp
     main.cpp
