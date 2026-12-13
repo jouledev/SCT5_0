@@ -30,12 +30,21 @@ public:
     QVBoxLayout *contentLayout;
 
 protected:
-    // Tapping a dialog brings it in front of any others
+    // Tapping a dialog brings it in front of any others.
+    // A non-modal dialog can also be dragged around by its title bar.
     void mousePressEvent(QMouseEvent *event);
+    void mouseMoveEvent(QMouseEvent *event);
+    void mouseReleaseEvent(QMouseEvent *event);
+
+    // Keeps the Tab key inside a modal dialog
+    bool focusNextPrevChild(bool next);
 
     QLabel *titleLabel;
     QPushButton *closeButton;
 
 private:
     QWidget *overlay;   // dimmed layer behind a modal dialog (NULL if not modal)
+
+    bool dragging;      // true while the title bar is being dragged
+    QPoint dragOffset;  // where the title bar was grabbed, relative to the dialog
 };

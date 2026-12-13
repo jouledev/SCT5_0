@@ -4,6 +4,7 @@ baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
     : QWidget(host->window())
 {
     overlay = NULL;
+    dragging = false;
 
     // A modal dialog sits on a see-through dark layer that covers the whole
     // screen. The layer catches every click and touch outside the dialog, so
@@ -107,5 +108,77 @@ void baseDialog::open()
 void baseDialog::mousePressEvent(QMouseEvent *event)
 {
     raise();
+
+    // Start dragging if a non-modal dialog is grabbed by its title bar
+    // (the strip down to the bottom of the close button)
+    QPoint pos = event->position().toPoint();
+    if (overlay == NULL
+    &&  event->button() == Qt::LeftButton
+    &&  pos.y() <= closeButton->geometry().bottom()) {
+        dragging = true;
+        dragOffset = pos;
+    }
+
     event->accept();    // stop the tap passing through to the screen behind
+}
+
+void baseDialog::mouseMoveEvent(QMouseEvent *event)
+{
+    if (!dragging) {
+        QWidget::mouseMoveEvent(event);
+        return;
+    }
+
+    // New top-left corner, in the screen's coordinates
+    QPoint newPos = mapToParent(event->position().toPoint()) - dragOffset;
+
+    // Keep the whole dialog on the screen
+    QWidget *area = parentWidget();
+    int maxX = area->width() - width();
+    int maxY = area->height() - height();
+    if (newPos.x() > maxX) newPos.setX(maxX);
+    if (newPos.y() > maxY) newPos.setY(maxY);
+    if (newPos.x() < 0)    newPos.setX(0);
+    if (newPos.y() < 0)    newPos.setY(0);
+
+    move(newPos);
+    event->accept();
+}
+
+void baseDialog::mouseReleaseEvent(QMouseEvent *event)
+{
+    dragging = false;
+    event->accept();
+}
+
+bool baseDialog::focusNextPrevChild(bool next)
+{
+    // Non-modal dialogs use Qt's normal Tab behaviour
+    if (overlay == NULL)
+        return QWidget::focusNextPrevChild(next);
+
+    // Modal: step through Qt's focus chain (the order Tab normally visits
+    // widgets in) until we reach the next widget that belongs to this
+    // dialog and can take focus. Widgets behind the dialog are skipped.
+    QWidget *start = focusWidget();
+    if (start == NULL)
+        start = this;
+
+    QWidget *w = start;
+    do {
+        if (next)
+            w = w->nextInFocusChain();
+        else
+            w = w->previousInFocusChain();
+
+        if (isAncestorOf(w)
+        &&  w->isVisible()
+        &&  w->isEnabled()
+        &&  (w->focusPolicy() & Qt::TabFocus)) {
+            w->setFocus(next ? Qt::TabFocusReason : Qt::BacktabFocusReason);
+            return true;
+        }
+    } while (w != start);
+
+    return true;    // nothing in the dialog can take focus: stay where we are
 }
