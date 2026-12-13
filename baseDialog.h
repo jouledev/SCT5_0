@@ -10,7 +10,7 @@
 // Base for all on-screen dialogs.
 //
 // Dialogs are drawn inside the main screen rather than as separate windows.
-//   modal = true  : the rest of the screen is dimmed and can't be touched
+//   modal = true  : the rest of the screen is dimmed and can't be clicked
 //                   until the dialog is closed.
 //   modal = false : the rest of the screen stays usable, and several
 //                   dialogs can be open at once.
@@ -30,8 +30,8 @@ public:
     QVBoxLayout *contentLayout;
 
 protected:
-    // Tapping a dialog brings it in front of any others.
-    // A non-modal dialog can also be dragged around by its title bar.
+    // Clicking a dialog brings it in front of any others.
+    // Any dialog (modal or not) can be dragged around by its title bar.
     void mousePressEvent(QMouseEvent *event);
     void mouseMoveEvent(QMouseEvent *event);
     void mouseReleaseEvent(QMouseEvent *event);

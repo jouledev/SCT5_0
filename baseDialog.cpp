@@ -7,7 +7,7 @@ baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
     dragging = false;
 
     // A modal dialog sits on a see-through dark layer that covers the whole
-    // screen. The layer catches every click and touch outside the dialog, so
+    // screen. The layer catches every mouse click outside the dialog, so
     // nothing behind it can be used until the dialog closes.
     if (modal) {
         overlay = new QWidget(host->window());
@@ -109,17 +109,16 @@ void baseDialog::mousePressEvent(QMouseEvent *event)
 {
     raise();
 
-    // Start dragging if a non-modal dialog is grabbed by its title bar
+    // Start dragging if the dialog is grabbed by its title bar
     // (the strip down to the bottom of the close button)
     QPoint pos = event->position().toPoint();
-    if (overlay == NULL
-    &&  event->button() == Qt::LeftButton
+    if (event->button() == Qt::LeftButton
     &&  pos.y() <= closeButton->geometry().bottom()) {
         dragging = true;
         dragOffset = pos;
     }
 
-    event->accept();    // stop the tap passing through to the screen behind
+    event->accept();    // stop the click passing through to the screen behind
 }
 
 void baseDialog::mouseMoveEvent(QMouseEvent *event)
