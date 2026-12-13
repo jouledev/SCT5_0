@@ -33,34 +33,10 @@ int main(int argc, char *argv[]) {
     settingsButton->setFixedSize(250, 60);
     exitButton->setFixedSize(250, 60);
 
-    // 4. Settings button: show the settings form over a dimmed, click-blocking overlay
+    // 4. Settings button: open the settings form (it's modal - see settingsform.cpp)
     QObject::connect(settingsButton, &QPushButton::clicked, [&poMainDesktop]() {
-        // The form is a child widget drawn inside the main desktop, not a separate
-        // window, so Qt's window modality doesn't apply to it. Instead, cover the
-        // whole desktop with a translucent overlay: it swallows clicks and touches
-        // aimed at anything behind the form, which makes the form modal in practice.
-        QWidget *overlay = new QWidget(poMainDesktop.get());
-        overlay->setAttribute(Qt::WA_StyledBackground, true);
-        overlay->setStyleSheet("background-color: rgba(0, 0, 0, 120);");
-        overlay->setGeometry(poMainDesktop->rect());
-
-        settingsform *settingsDialog = new settingsform(overlay);
-
-        // Free the form when it's closed, and take the overlay away with it
-        settingsDialog->setAttribute(Qt::WA_DeleteOnClose);
-        QObject::connect(settingsDialog, &QObject::destroyed, overlay, &QObject::deleteLater);
-
-        // Set a proper dialog size (e.g., 600x400 pixels) and centre it on screen
-        settingsDialog->resize(600, 400);
-        settingsDialog->move(
-            (overlay->width() - settingsDialog->width()) / 2,
-            (overlay->height() - settingsDialog->height()) / 2
-        );
-
-        overlay->show();
-        settingsDialog->show();
-        overlay->raise();
-        settingsDialog->setFocus(); // keep keyboard input on the form, not the buttons behind
+        settingsform *settingsDialog = new settingsform(poMainDesktop.get());
+        settingsDialog->open();     // deletes itself when closed
     });
 
     // 5. Exit button: quit Qt's event loop

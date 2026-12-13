@@ -9,9 +9,9 @@ class settingsform;
 class settingsform : public baseDialog {
     Q_OBJECT
 public:
-    explicit settingsform(QWidget *parent = nullptr);
+    explicit settingsform(QWidget *host);
     ~settingsform();
 
-    private:
+private:
     Ui::settingsform *ui;
 };

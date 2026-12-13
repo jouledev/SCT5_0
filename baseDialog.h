@@ -5,16 +5,37 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QMouseEvent>
 
+// Base for all on-screen dialogs.
+//
+// Dialogs are drawn inside the main screen rather than as separate windows.
+//   modal = true  : the rest of the screen is dimmed and can't be touched
+//                   until the dialog is closed.
+//   modal = false : the rest of the screen stays usable, and several
+//                   dialogs can be open at once.
+//
+// A dialog deletes itself when it is closed, so always create it with new:
+//     settingsform *dlg = new settingsform(mainScreen);
+//     dlg->open();
 class baseDialog : public QWidget {
     Q_OBJECT
 public:
-    explicit baseDialog(const QString &title, QWidget *parent = nullptr);
-    
-    // Protected so derived dialogs can add their specific widgets here
+    baseDialog(const QString &title, bool modal, QWidget *host);
+
+    // Centre the dialog on the screen and show it
+    void open();
+
+    // Derived dialogs add their own widgets here
     QVBoxLayout *contentLayout;
 
 protected:
+    // Tapping a dialog brings it in front of any others
+    void mousePressEvent(QMouseEvent *event);
+
     QLabel *titleLabel;
     QPushButton *closeButton;
+
+private:
+    QWidget *overlay;   // dimmed layer behind a modal dialog (NULL if not modal)
 };
