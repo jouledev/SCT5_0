@@ -19,6 +19,9 @@ settingsform::settingsform(QWidget *host)
 
     // 4. Dialog size (e.g., 600x400 pixels)
     resize(600, 400);
+
+    // 5. Open wherever the user last dragged it to
+    setOpenPosition(OpenLastPosition);
 }
 
 settingsform::~settingsform() {

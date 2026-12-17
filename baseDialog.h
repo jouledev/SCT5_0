@@ -18,12 +18,22 @@
 // A dialog deletes itself when it is closed, so always create it with new:
 //     settingsform *dlg = new settingsform(mainScreen);
 //     dlg->open();
+//
+// Where a dialog appears is chosen by each form, in its constructor:
+//     setOpenPosition(baseDialog::OpenCentred);      // always centred (default)
+//     setOpenPosition(baseDialog::OpenLastPosition); // where it was last dragged to
 class baseDialog : public QWidget {
     Q_OBJECT
 public:
+    // Where the dialog appears when it opens
+    enum OpenPosition {
+        OpenCentred,        // centred on the screen every time
+        OpenLastPosition    // where the user last dragged it to (centred the first time)
+    };
+
     baseDialog(const QString &title, bool modal, QWidget *host);
 
-    // Centre the dialog on the screen and show it
+    // Position the dialog (see OpenPosition) and show it
     void open();
 
     // Derived dialogs add their own widgets here
@@ -39,6 +49,9 @@ protected:
     // Keeps the Tab key inside a modal dialog
     bool focusNextPrevChild(bool next);
 
+    // Called by a form's constructor to choose where it opens
+    void setOpenPosition(OpenPosition position);
+
     QLabel *titleLabel;
     QPushButton *closeButton;
 
@@ -47,4 +60,9 @@ private:
 
     bool dragging;      // true while the title bar is being dragged
     QPoint dragOffset;  // where the title bar was grabbed, relative to the dialog
+
+    OpenPosition openPosition;  // where the dialog appears when opened
+
+    // Adjust a top-left position so the whole dialog stays on the screen
+    QPoint keepOnScreen(QPoint pos);
 };

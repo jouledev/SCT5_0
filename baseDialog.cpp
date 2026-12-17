@@ -1,10 +1,17 @@
+#include <QSettings>
+
 #include "baseDialog.h"
+
+// Saved dialog positions are kept in ~/.config/SCT/SCT5_0.conf
+#define SETTINGS_ORGANISATION   "SCT"
+#define SETTINGS_APPLICATION    "SCT5_0"
 
 baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
     : QWidget(host->window())
 {
     overlay = NULL;
     dragging = false;
+    openPosition = OpenCentred;
 
     // A modal dialog sits on a see-through dark layer that covers the whole
     // screen. The layer catches every mouse click outside the dialog, so
@@ -46,13 +53,18 @@ baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
     );
 
     // Main layout for the entire dialog card
+    // Space between the dialog's outline and its contents.
+    // The title bar is indented further so it keeps its original spacing.
+    const int edgeMargin  = 4;      // left, right and bottom edges
+    const int titleMargin = 15;     // top edge, and the title bar's sides
+
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
-    mainLayout->setContentsMargins(15, 15, 15, 15);
+    mainLayout->setContentsMargins(edgeMargin, titleMargin, edgeMargin, edgeMargin);
     mainLayout->setSpacing(10);
 
     // --- Title Bar Layout ---
     QHBoxLayout *titleBarLayout = new QHBoxLayout();
-    titleBarLayout->setContentsMargins(0, 0, 0, 0);
+    titleBarLayout->setContentsMargins(titleMargin - edgeMargin, 0, titleMargin - edgeMargin, 0);
 
     titleLabel = new QLabel(title, this);
     QFont titleFont = titleLabel->font();
@@ -81,7 +93,7 @@ baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
 
     // --- Content Area Layout ---
     contentLayout = new QVBoxLayout();
-    contentLayout->setContentsMargins(0, 10, 0, 0);
+    contentLayout->setContentsMargins(0, 0, 0, 0);
     mainLayout->addLayout(contentLayout);
 }
 
@@ -95,11 +107,21 @@ void baseDialog::open()
         overlay->raise();
     }
 
-    // Centre the dialog on the screen
+    // Centre the dialog on the screen...
     QWidget *area = parentWidget();
-    move((area->width() - width()) / 2,
-         (area->height() - height()) / 2);
+    QPoint pos((area->width() - width()) / 2,
+               (area->height() - height()) / 2);
 
+    // ...unless this form opens where it was last left, and it has been moved before.
+    // The key is the form's class name, e.g. "settingsform/position".
+    if (openPosition == OpenLastPosition) {
+        QSettings settings(SETTINGS_ORGANISATION, SETTINGS_APPLICATION);
+        QString key = QString(metaObject()->className()) + "/position";
+        if (settings.contains(key))
+            pos = keepOnScreen(settings.value(key).toPoint());
+    }
+
+    move(pos);
     show();
     raise();
     setFocus();
@@ -131,23 +153,42 @@ void baseDialog::mouseMoveEvent(QMouseEvent *event)
     // New top-left corner, in the screen's coordinates
     QPoint newPos = mapToParent(event->position().toPoint()) - dragOffset;
 
-    // Keep the whole dialog on the screen
-    QWidget *area = parentWidget();
-    int maxX = area->width() - width();
-    int maxY = area->height() - height();
-    if (newPos.x() > maxX) newPos.setX(maxX);
-    if (newPos.y() > maxY) newPos.setY(maxY);
-    if (newPos.x() < 0)    newPos.setX(0);
-    if (newPos.y() < 0)    newPos.setY(0);
-
-    move(newPos);
+    move(keepOnScreen(newPos));
     event->accept();
 }
 
 void baseDialog::mouseReleaseEvent(QMouseEvent *event)
 {
+    // When a drag finishes, save the new position for next time (only for
+    // forms that open at their last position). Saving here rather than on
+    // close means the position survives the app exiting or the power failing
+    // while the dialog is still open.
+    if (dragging && openPosition == OpenLastPosition) {
+        QSettings settings(SETTINGS_ORGANISATION, SETTINGS_APPLICATION);
+        settings.setValue(QString(metaObject()->className()) + "/position", pos());
+    }
+
     dragging = false;
     event->accept();
+}
+
+void baseDialog::setOpenPosition(OpenPosition position)
+{
+    openPosition = position;
+}
+
+QPoint baseDialog::keepOnScreen(QPoint pos)
+{
+    QWidget *area = parentWidget();
+    int maxX = area->width() - width();
+    int maxY = area->height() - height();
+
+    if (pos.x() > maxX) pos.setX(maxX);
+    if (pos.y() > maxY) pos.setY(maxY);
+    if (pos.x() < 0)    pos.setX(0);
+    if (pos.y() < 0)    pos.setY(0);
+
+    return pos;
 }
 
 bool baseDialog::focusNextPrevChild(bool next)
