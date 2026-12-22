@@ -32,6 +32,7 @@ public:
     };
 
     baseDialog(const QString &title, bool modal, QWidget *host);
+    ~baseDialog();
 
     // Position the dialog (see OpenPosition) and show it
     void open();
@@ -40,14 +41,17 @@ public:
     QVBoxLayout *contentLayout;
 
 protected:
-    // Clicking a dialog brings it in front of any others.
     // Any dialog (modal or not) can be dragged around by its title bar.
     void mousePressEvent(QMouseEvent *event);
     void mouseMoveEvent(QMouseEvent *event);
     void mouseReleaseEvent(QMouseEvent *event);
 
-    // Keeps the Tab key inside a modal dialog
+    // Keeps the Tab key inside the dialog
     bool focusNextPrevChild(bool next);
+
+    // Sees every mouse click in the app, so that clicking anywhere in a
+    // dialog - including on its buttons and text boxes - brings it to the front
+    bool eventFilter(QObject *watched, QEvent *event);
 
     // Called by a form's constructor to choose where it opens
     void setOpenPosition(OpenPosition position);
@@ -55,7 +59,14 @@ protected:
     QLabel *titleLabel;
     QPushButton *closeButton;
 
+private slots:
+    // Called by Qt whenever keyboard focus moves anywhere in the app
+    void onFocusChanged(QWidget *oldWidget, QWidget *newWidget);
+
 private:
+    // Show the dialog as active (has the keyboard) or inactive
+    void setActiveLook(bool active);
+
     QWidget *overlay;   // dimmed layer behind a modal dialog (NULL if not modal)
 
     bool dragging;      // true while the title bar is being dragged
