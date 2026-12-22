@@ -2,7 +2,7 @@
 #include "ui_settingsform.h" // Generated automatically by CMake from settingsform.ui
 
 settingsform::settingsform(QWidget *host)
-    : baseDialog("Application Settings", true /* modal */, host),
+    : Forms::baseDialog("Application Settings", true /* modal */, host),
       ui(new Ui::settingsform)
 {
     // 1. Create a container widget for your Designer layout

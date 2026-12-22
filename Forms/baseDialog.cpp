@@ -22,7 +22,7 @@ static QWidget *dialogArea(QWidget *host)
     return host->window();
 }
 
-baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
+Forms::baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
     : QWidget(dialogArea(host))
 {
     overlay = NULL;
@@ -115,14 +115,14 @@ baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
     setActiveLook(false);   // becomes active when it gets the keyboard (in open())
 }
 
-baseDialog::~baseDialog()
+Forms::baseDialog::~baseDialog()
 {
     // Stop watching the app before this dialog's parts are deleted
     qApp->removeEventFilter(this);
     disconnect(qApp, &QApplication::focusChanged, this, &baseDialog::onFocusChanged);
 }
 
-void baseDialog::open()
+void Forms::baseDialog::open()
 {
     // A modal dialog's layer covers the whole screen, on top of everything
     // already showing (including any other open dialogs)
@@ -152,7 +152,7 @@ void baseDialog::open()
     setFocus();
 }
 
-void baseDialog::mousePressEvent(QMouseEvent *event)
+void Forms::baseDialog::mousePressEvent(QMouseEvent *event)
 {
     // Start dragging if the dialog is grabbed by its title bar
     // (everything above the content area)
@@ -166,7 +166,7 @@ void baseDialog::mousePressEvent(QMouseEvent *event)
     event->accept();    // stop the click passing through to the screen behind
 }
 
-void baseDialog::mouseMoveEvent(QMouseEvent *event)
+void Forms::baseDialog::mouseMoveEvent(QMouseEvent *event)
 {
     if (!dragging) {
         QWidget::mouseMoveEvent(event);
@@ -180,7 +180,7 @@ void baseDialog::mouseMoveEvent(QMouseEvent *event)
     event->accept();
 }
 
-void baseDialog::mouseReleaseEvent(QMouseEvent *event)
+void Forms::baseDialog::mouseReleaseEvent(QMouseEvent *event)
 {
     // When a drag finishes, save the new position for next time (only for
     // forms that open at their last position). Saving here rather than on
@@ -195,12 +195,12 @@ void baseDialog::mouseReleaseEvent(QMouseEvent *event)
     event->accept();
 }
 
-void baseDialog::setOpenPosition(OpenPosition position)
+void Forms::baseDialog::setOpenPosition(OpenPosition position)
 {
     openPosition = position;
 }
 
-QPoint baseDialog::keepOnScreen(QPoint pos)
+QPoint Forms::baseDialog::keepOnScreen(QPoint pos)
 {
     QWidget *area = parentWidget();
     int maxX = area->width() - width();
@@ -214,7 +214,7 @@ QPoint baseDialog::keepOnScreen(QPoint pos)
     return pos;
 }
 
-bool baseDialog::focusNextPrevChild(bool next)
+bool Forms::baseDialog::focusNextPrevChild(bool next)
 {
     // Step through Qt's focus chain (the order Tab normally visits widgets
     // in) until we reach the next widget that belongs to this dialog and can
@@ -243,7 +243,7 @@ bool baseDialog::focusNextPrevChild(bool next)
     return true;    // nothing in the dialog can take focus: stay where we are
 }
 
-bool baseDialog::eventFilter(QObject *watched, QEvent *event)
+bool Forms::baseDialog::eventFilter(QObject *watched, QEvent *event)
 {
     if (event->type() == QEvent::MouseButtonPress && watched->isWidgetType()) {
         QWidget *clicked = (QWidget *)watched;
@@ -264,7 +264,7 @@ bool baseDialog::eventFilter(QObject *watched, QEvent *event)
     return false;   // never swallow the click: let it carry on as normal
 }
 
-void baseDialog::onFocusChanged(QWidget *oldWidget, QWidget *newWidget)
+void Forms::baseDialog::onFocusChanged(QWidget *oldWidget, QWidget *newWidget)
 {
     (void)oldWidget;    // not needed
 
@@ -277,7 +277,7 @@ void baseDialog::onFocusChanged(QWidget *oldWidget, QWidget *newWidget)
         raise();        // e.g. the keyboard arrived by some route other than a click
 }
 
-void baseDialog::setActiveLook(bool active)
+void Forms::baseDialog::setActiveLook(bool active)
 {
     // Title text: white when active, grey when not
     if (active)

@@ -57,10 +57,10 @@ add_executable(SCT5_0
     ui.h
     ui.cpp
     main.cpp
-    baseDialog.h
-    baseDialog.cpp
-    baseScreen.h
-    baseScreen.cpp
+    Forms/baseDialog.h
+    Forms/baseDialog.cpp
+    Forms/baseScreen.h
+    Forms/baseScreen.cpp
     settingsform.h
     settingsform.cpp
     settingsform.ui
