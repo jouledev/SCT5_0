@@ -56,13 +56,13 @@ Forms::baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
 
     // Set fixed or default dialog styling for the whole card
     this->setStyleSheet(
-        "baseDialog {"
+        "Forms--baseDialog {"
         "   background-color: #2b2b2b;"
         "   color: #ffffff;"
         "   border: 1px solid #555555;"
         "   border-radius: 8px;"
         "}"
-        "baseDialog[active=\"true\"] { border: 1px solid #8a8a8a; }"   // brighter outline when active
+        "Forms--baseDialog[active=\"true\"] { border: 1px solid #8a8a8a; }"   // brighter outline when active
         "QLabel { color: #ffffff; border: none; background: transparent; }"
         "QPushButton {"
         "   background-color: #444444;"
@@ -76,17 +76,18 @@ Forms::baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
 
     // Main layout for the entire dialog card
     // Space between the dialog's outline and its contents.
-    // The title bar is indented further so it keeps its original spacing.
+    // The title text is indented further from the left than the content is.
     const int edgeMargin  = 4;      // left, right and bottom edges
-    const int titleMargin = 15;     // top edge, and the title bar's sides
+    const int titleMargin = 15;     // left of the title text
+    const int closeGap    = 5;      // around the close button: above, below and to its right
 
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
-    mainLayout->setContentsMargins(edgeMargin, titleMargin, edgeMargin, edgeMargin);
-    mainLayout->setSpacing(10);
+    mainLayout->setContentsMargins(edgeMargin, closeGap, edgeMargin, edgeMargin);
+    mainLayout->setSpacing(closeGap);
 
     // --- Title Bar Layout ---
     QHBoxLayout *titleBarLayout = new QHBoxLayout();
-    titleBarLayout->setContentsMargins(titleMargin - edgeMargin, 0, titleMargin - edgeMargin, 0);
+    titleBarLayout->setContentsMargins(titleMargin - edgeMargin, 0, closeGap - edgeMargin, 0);
 
     titleLabel = new QLabel(title, this);
     QFont titleFont = titleLabel->font();
@@ -96,6 +97,13 @@ Forms::baseDialog::baseDialog(const QString &title, bool modal, QWidget *host)
 
     closeButton = new QPushButton("×", this);
     closeButton->setFixedSize(30, 30);
+
+    // Larger x: nearly twice the normal button text size. The button's usual
+    // padding is removed so the bigger x has room in the 30x30 square.
+    QFont closeFont = closeButton->font();
+    closeFont.setPointSizeF(closeFont.pointSizeF() * 1.8);
+    closeButton->setFont(closeFont);
+    closeButton->setStyleSheet("padding: 0px;");
 
     // Connect the built-in close button to close the dialog
     connect(closeButton, &QPushButton::clicked, this, &QWidget::close);

@@ -63,7 +63,7 @@ bool baseScreen::isOwnControl(QWidget *w)
     // dialog on the way, the widget belongs to that dialog, not to us.
     QWidget *p = w;
     while (p != NULL && p != this) {
-        if (p->inherits("baseDialog"))
+        if (p->inherits("Forms::baseDialog"))
             return false;
         p = p->parentWidget();
     }
