@@ -11,6 +11,7 @@ class runningLaneStats : public QWidget {
 public:
     explicit runningLaneStats(QWidget *parent = nullptr);
     ~runningLaneStats();
+
 private:
     Ui::runningLaneStats *ui;
 };

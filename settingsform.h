@@ -1,9 +1,9 @@
 #pragma once
 #include "Forms/baseDialog.h"
 
-// Forward declare the UI namespace generated from settingsform.ui
-namespace Ui {
-class settingsform;
+namespace Ui
+{
+    class settingsform;
 }
 
 class settingsform : public Forms::baseDialog {

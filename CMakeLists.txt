@@ -64,5 +64,8 @@ add_executable(SCT5_0
     settingsform.h
     settingsform.cpp
     settingsform.ui
+    runningLaneStats.h
+    runningLaneStats.cpp
+    runningLaneStats.ui
 )
 target_link_libraries(SCT5_0 PRIVATE Qt6::Widgets)
