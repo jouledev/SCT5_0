@@ -8,6 +8,9 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+# Let generated code (e.g. ui_*.h from Designer forms) include headers from this folder
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+
 find_package(Qt6 COMPONENTS Widgets REQUIRED)
 
 # --- Cross-compiling for the Pi: use the build machine's own moc/uic/rcc ---
@@ -67,5 +70,8 @@ add_executable(SCT5_0
     runningLaneStats.h
     runningLaneStats.cpp
     runningLaneStats.ui
+    timingScreen.h
+    timingScreen.cpp
+    timingScreen.ui
 )
 target_link_libraries(SCT5_0 PRIVATE Qt6::Widgets)
