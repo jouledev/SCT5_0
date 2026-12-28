@@ -5,10 +5,10 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
-#include "utils.h"
-#include "ui.h"
-#include "settingsform.h" // Include your Qt Designer generated form header
-#include "timingScreen.h"
+#include "Core/utils.h"
+#include "Forms/desktop.h"
+#include "settingsDialog/settingsDialog.h"
+#include "timingScreen/timingScreen.h"
 
 
 int main(int argc, char *argv[]) {
@@ -17,14 +17,14 @@ int main(int argc, char *argv[]) {
     //    Anywhere else (e.g. the Ubuntu dev machine), leave it to Qt, which picks
     //    the desktop backend (xcb/wayland).
     //    Setting QT_QPA_PLATFORM yourself, or passing -platform <name>, overrides this.
-    if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORM") && isRaspberryPi()) {
+    if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORM") && Core::isRaspberryPi()) {
         qputenv("QT_QPA_PLATFORM", "eglfs");
     }
 
     QApplication app(argc, argv);
 
     // 2. Create the full-screen main "desktop"
-    std::unique_ptr<QWidget> poMainDesktop = ui::createMainDestop();
+    std::unique_ptr<QWidget> poMainDesktop = Forms::desktop::createMainDesktop();
 
     // 3. Create the buttons
     QPushButton *settingsButton = new QPushButton("Open Settings", poMainDesktop.get());
@@ -36,15 +36,15 @@ int main(int argc, char *argv[]) {
     timingButton->setFixedSize(250, 60);
     exitButton->setFixedSize(250, 60);
 
-    // 4. Settings button: open the settings form (it's modal - see settingsform.cpp)
+    // 4. Settings button: open the settings form (it's modal - see settingsDialog.cpp)
     QObject::connect(settingsButton, &QPushButton::clicked, [&poMainDesktop]() {
-        settingsform *settingsDialog = new settingsform(poMainDesktop.get());
-        settingsDialog->open();     // deletes itself when closed
+        settingsDialog::settingsDialog *settings = new settingsDialog::settingsDialog(poMainDesktop.get());
+        settings->open();     // deletes itself when closed
     });
 
     // 5. Timing button: open the full-screen timing screen
     QObject::connect(timingButton, &QPushButton::clicked, [&poMainDesktop]() {
-        timingScreen *timing = new timingScreen(poMainDesktop.get());
+        timingScreen::timingScreen *timing = new timingScreen::timingScreen(poMainDesktop.get());
         timing->open();             // deletes itself when closed
     });
 

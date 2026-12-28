@@ -15,7 +15,7 @@ static QWidget *dialogArea(QWidget *host)
 {
     QWidget *w = host;
     while (w != NULL) {
-        if (w->inherits("baseScreen"))
+        if (w->inherits("Forms::baseScreen"))
             return w;
         w = w->parentWidget();
     }

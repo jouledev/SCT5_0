@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>settingsform</class>
- <widget class="QWidget" name="settingsform">
+ <class>settingsDialog</class>
+ <widget class="QWidget" name="settingsDialog">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -12,14 +12,6 @@
   </property>
   <property name="windowTitle">
    <string>Form</string>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">settingsform {
-    background-color: #2b2b2b;
-    color: #ffffff;
-    border-radius: 8px;
-    border: 1px solid #555555;
-}</string>
   </property>
   <widget class="QPushButton" name="pushButton_2">
    <property name="geometry">

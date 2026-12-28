@@ -8,9 +8,6 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-# Let generated code (e.g. ui_*.h from Designer forms) include headers from this folder
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-
 find_package(Qt6 COMPONENTS Widgets REQUIRED)
 
 # --- Cross-compiling for the Pi: use the build machine's own moc/uic/rcc ---
@@ -55,23 +52,28 @@ endif()
 # ----------------------------------------------------------------------------
 
 add_executable(SCT5_0
-    utils.h
-    utils.cpp
-    ui.h
-    ui.cpp
-    main.cpp
-    Forms/baseDialog.h
-    Forms/baseDialog.cpp
-    Forms/baseScreen.h
-    Forms/baseScreen.cpp
-    settingsform.h
-    settingsform.cpp
-    settingsform.ui
-    runningLaneStats.h
-    runningLaneStats.cpp
-    runningLaneStats.ui
-    timingScreen.h
-    timingScreen.cpp
-    timingScreen.ui
+    src/main.cpp
+    src/Core/utils.h
+    src/Core/utils.cpp
+    src/Forms/desktop.h
+    src/Forms/desktop.cpp
+    src/Forms/baseDialog.h
+    src/Forms/baseDialog.cpp
+    src/Forms/baseScreen.h
+    src/Forms/baseScreen.cpp
+    src/runningLaneStats/runningLaneStats.h
+    src/runningLaneStats/runningLaneStats.cpp
+    src/runningLaneStats/runningLaneStats.ui
+    src/settingsDialog/settingsDialog.h
+    src/settingsDialog/settingsDialog.cpp
+    src/settingsDialog/settingsDialog.ui
+    src/timingScreen/timingScreen.h
+    src/timingScreen/timingScreen.cpp
+    src/timingScreen/timingScreen.ui
 )
+
+# Includes are written relative to src/, e.g. #include "Forms/baseDialog.h".
+# This also lets code generated from Designer forms find your own widgets' headers.
+target_include_directories(SCT5_0 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
 target_link_libraries(SCT5_0 PRIVATE Qt6::Widgets)

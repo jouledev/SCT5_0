@@ -1,6 +1,6 @@
 #include "baseScreen.h"
 
-baseScreen::baseScreen(QWidget *host)
+Forms::baseScreen::baseScreen(QWidget *host)
     : QWidget(host->window())
 {
     // Free the screen's memory when it is closed. Its dialogs are its
@@ -12,7 +12,7 @@ baseScreen::baseScreen(QWidget *host)
 
     // Default look; derived screens can add to or override this
     setStyleSheet(
-        "baseScreen { background-color: #202020; }"
+        "Forms--baseScreen { background-color: #202020; }"
         "QLabel { color: #ffffff; background: transparent; }"
         "QPushButton {"
         "   background-color: #444444;"
@@ -34,13 +34,13 @@ baseScreen::baseScreen(QWidget *host)
     hide();     // until open() is called
 }
 
-baseScreen::~baseScreen()
+Forms::baseScreen::~baseScreen()
 {
     if (parentWidget() != NULL)
         parentWidget()->removeEventFilter(this);
 }
 
-void baseScreen::open()
+void Forms::baseScreen::open()
 {
     setGeometry(parentWidget()->rect());
     show();
@@ -48,7 +48,7 @@ void baseScreen::open()
     setFocus();     // take the keyboard away from the desktop's buttons behind
 }
 
-bool baseScreen::eventFilter(QObject *watched, QEvent *event)
+bool Forms::baseScreen::eventFilter(QObject *watched, QEvent *event)
 {
     // When the desktop changes size, change size with it
     if (watched == parentWidget() && event->type() == QEvent::Resize)
@@ -57,7 +57,7 @@ bool baseScreen::eventFilter(QObject *watched, QEvent *event)
     return false;   // let the desktop handle the event as normal
 }
 
-bool baseScreen::isOwnControl(QWidget *w)
+bool Forms::baseScreen::isOwnControl(QWidget *w)
 {
     // Walk up from the widget towards this screen. If we pass through a
     // dialog on the way, the widget belongs to that dialog, not to us.
@@ -70,7 +70,7 @@ bool baseScreen::isOwnControl(QWidget *w)
     return p == this && w != this;
 }
 
-bool baseScreen::focusNextPrevChild(bool next)
+bool Forms::baseScreen::focusNextPrevChild(bool next)
 {
     // Step through Qt's focus chain (the order Tab normally visits widgets
     // in) until we reach the next of this screen's own controls that can take

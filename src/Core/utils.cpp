@@ -8,7 +8,7 @@
 // tree, e.g. "Raspberry Pi 3 Model B Rev 1.2". That is more dependable than
 // /proc/cpuinfo, whose contents vary between kernels and CPU architectures,
 // so cpuinfo is only used as a fallback.
-bool isRaspberryPi() {
+bool Core::isRaspberryPi() {
     const char *sources[] = {
         "/proc/device-tree/model",
         "/sys/firmware/devicetree/base/model",

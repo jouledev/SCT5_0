@@ -15,10 +15,10 @@
   </property>
   <layout class="QVBoxLayout" name="mainLayout">
    <item>
-    <widget class="runningLaneStats" name="lane1Stats" native="true"/>
+    <widget class="runningLaneStats::runningLaneStats" name="lane1Stats" native="true"/>
    </item>
    <item>
-    <widget class="runningLaneStats" name="lane2Stats" native="true"/>
+    <widget class="runningLaneStats::runningLaneStats" name="lane2Stats" native="true"/>
    </item>
    <item>
     <layout class="QHBoxLayout" name="bottomRow">
@@ -54,9 +54,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>runningLaneStats</class>
+   <class>runningLaneStats::runningLaneStats</class>
    <extends>QWidget</extends>
-   <header>runningLaneStats.h</header>
+   <header>runningLaneStats/runningLaneStats.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
