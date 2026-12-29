@@ -22,7 +22,10 @@ namespace Forms
     class baseScreen : public QWidget {
         Q_OBJECT
     public:
-        explicit baseScreen(QWidget *host);
+        // useDefaultLook: true (the default) gives the screen baseScreen's dark
+        // background and button style. Pass false to have no styling at all from
+        // baseScreen, e.g. when the look is set in the screen's Designer form.
+        explicit baseScreen(QWidget *host, bool useDefaultLook = true);
         ~baseScreen();
 
         // Fill the screen and show

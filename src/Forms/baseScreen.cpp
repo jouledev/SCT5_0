@@ -1,6 +1,6 @@
 #include "baseScreen.h"
 
-Forms::baseScreen::baseScreen(QWidget *host)
+Forms::baseScreen::baseScreen(QWidget *host, bool useDefaultLook)
     : QWidget(host->window())
 {
     // Free the screen's memory when it is closed. Its dialogs are its
@@ -10,19 +10,21 @@ Forms::baseScreen::baseScreen(QWidget *host)
     // Ensures custom widgets honor background color styles on embedded backends
     setAttribute(Qt::WA_StyledBackground, true);
 
-    // Default look; derived screens can add to or override this
-    setStyleSheet(
-        "Forms--baseScreen { background-color: #202020; }"
-        "QLabel { color: #ffffff; background: transparent; }"
-        "QPushButton {"
-        "   background-color: #444444;"
-        "   color: #ffffff;"
-        "   border: none;"
-        "   border-radius: 4px;"
-        "   padding: 5px 10px;"
-        "}"
-        "QPushButton:hover { background-color: #555555; }"
-    );
+    // Default look (unless the derived screen asked for none); derived screens
+    // can add to or override this
+    if (useDefaultLook)
+        setStyleSheet(
+            "Forms--baseScreen { background-color: #202020; }"
+            "QLabel { color: #ffffff; background: transparent; }"
+            "QPushButton {"
+            "   background-color: #444444;"
+            "   color: #ffffff;"
+            "   border: none;"
+            "   border-radius: 4px;"
+            "   padding: 5px 10px;"
+            "}"
+            "QPushButton:hover { background-color: #555555; }"
+        );
 
     // Content area: the whole screen, edge to edge
     contentLayout = new QVBoxLayout(this);

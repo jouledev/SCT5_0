@@ -9,13 +9,11 @@
 namespace mainLanding
 {
     mainLanding::mainLanding(QWidget *host)
-        : Forms::baseScreen(host),
+        : Forms::baseScreen(host, false),   // false: none of baseScreen's dark look
           ui(new Ui::mainLanding)
     {
         // 1. Look: the green background, with Qt's normal button style.
-        //    This replaces baseScreen's default dark look for this screen only.
-        //    (A palette rather than a stylesheet, so the buttons are drawn exactly as Qt normally draws them.)
-        setStyleSheet("");
+        //    (baseScreen's dark look is switched off above.)
         setAutoFillBackground(true);
 
         // 2. Create a container widget for the Designer layout
