@@ -17,9 +17,6 @@ namespace mainLanding
         //    (A palette rather than a stylesheet, so the buttons are drawn exactly as Qt normally draws them.)
         setStyleSheet("");
         setAutoFillBackground(true);
-        QPalette pal = palette();
-        pal.setColor(QPalette::Window, QColor(60, 120, 60));
-        setPalette(pal);
 
         // 2. Create a container widget for the Designer layout
         QWidget *contentWidget = new QWidget(this);
