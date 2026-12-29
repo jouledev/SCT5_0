@@ -4,6 +4,8 @@
 #include <QWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
+#include <QFont>
+#include <QFontDatabase>
 
 #include "Core/utils.h"
 #include "Forms/desktop.h"
@@ -23,10 +25,28 @@ int main(int argc, char *argv[]) {
 
     QApplication app(argc, argv);
 
-    // 2. Create the full-screen main "desktop"
+    // 2. Fonts: load the Noto Sans files built into the app (listed in
+    //    resources/resources.qrc), and make Noto Sans the default for every widget.
+    //    In Designer, set only a widget's size/bold/italic - not its font family -
+    //    so this default applies everywhere.
+    const char *fontFiles[] = {
+        ":/fonts/NotoSans-Regular.ttf",
+        ":/fonts/NotoSans-Bold.ttf",
+        ":/fonts/NotoSans-Italic.ttf",
+        ":/fonts/NotoSans-BoldItalic.ttf",
+        ":/fonts/NotoSans-Medium.ttf",
+        ":/fonts/NotoSans-SemiBold.ttf",
+    };
+    for (const char *file : fontFiles) {
+        if (QFontDatabase::addApplicationFont(file) == -1)
+            qWarning("Could not load font %s", file);
+    }
+    QApplication::setFont(QFont("Noto Sans", 11));
+
+    // 3. Create the full-screen main "desktop"
     std::unique_ptr<QWidget> poMainDesktop = Forms::desktop::createMainDesktop();
 
-    // 3. Create the buttons
+    // 4. Create the buttons
     QPushButton *settingsButton = new QPushButton("Open Settings", poMainDesktop.get());
     QPushButton *timingButton = new QPushButton("Open Timing", poMainDesktop.get());
     QPushButton *exitButton = new QPushButton("Exit Application", poMainDesktop.get());
@@ -36,22 +56,22 @@ int main(int argc, char *argv[]) {
     timingButton->setFixedSize(250, 60);
     exitButton->setFixedSize(250, 60);
 
-    // 4. Settings button: open the settings form (it's modal - see settingsDialog.cpp)
+    // 5. Settings button: open the settings form (it's modal - see settingsDialog.cpp)
     QObject::connect(settingsButton, &QPushButton::clicked, [&poMainDesktop]() {
         settingsDialog::settingsDialog *settings = new settingsDialog::settingsDialog(poMainDesktop.get());
         settings->open();     // deletes itself when closed
     });
 
-    // 5. Timing button: open the full-screen timing screen
+    // 6. Timing button: open the full-screen timing screen
     QObject::connect(timingButton, &QPushButton::clicked, [&poMainDesktop]() {
         timingScreen::timingScreen *timing = new timingScreen::timingScreen(poMainDesktop.get());
         timing->open();             // deletes itself when closed
     });
 
-    // 6. Exit button: quit Qt's event loop
+    // 7. Exit button: quit Qt's event loop
     QObject::connect(exitButton, &QPushButton::clicked, &app, &QCoreApplication::quit);
 
-    // 7. Arrange the buttons vertically in the center of the screen
+    // 8. Arrange the buttons vertically in the center of the screen
     QVBoxLayout *layout = new QVBoxLayout(poMainDesktop.get());
     layout->addStretch();               // Push content toward center from top
     layout->addWidget(settingsButton, 0, Qt::AlignCenter);
@@ -61,7 +81,7 @@ int main(int argc, char *argv[]) {
     layout->addWidget(exitButton, 0, Qt::AlignCenter);
     layout->addStretch();               // Push content toward center from bottom
 
-    // 8. Display full-screen and run
+    // 9. Display full-screen and run
     poMainDesktop->showFullScreen();
 
     int result = app.exec();

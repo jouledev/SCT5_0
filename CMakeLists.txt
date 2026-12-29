@@ -70,6 +70,7 @@ add_executable(SCT5_0
     src/timingScreen/timingScreen.h
     src/timingScreen/timingScreen.cpp
     src/timingScreen/timingScreen.ui
+    resources/resources.qrc
 )
 
 # Includes are written relative to src/, e.g. #include "Forms/baseDialog.h".

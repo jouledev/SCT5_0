@@ -1,0 +1,12 @@
+<!-- Files built into the application. In code they are reached as ":/<path>",
+     e.g. ":/fonts/NotoSans-Regular.ttf". -->
+<RCC>
+    <qresource prefix="/">
+        <file>fonts/NotoSans-Regular.ttf</file>
+        <file>fonts/NotoSans-Bold.ttf</file>
+        <file>fonts/NotoSans-Italic.ttf</file>
+        <file>fonts/NotoSans-BoldItalic.ttf</file>
+        <file>fonts/NotoSans-Medium.ttf</file>
+        <file>fonts/NotoSans-SemiBold.ttf</file>
+    </qresource>
+</RCC>
