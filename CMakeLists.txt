@@ -61,6 +61,9 @@ add_executable(SCT5_0
     src/Forms/baseDialog.cpp
     src/Forms/baseScreen.h
     src/Forms/baseScreen.cpp
+    src/mainLanding/mainLanding.h
+    src/mainLanding/mainLanding.cpp
+    src/mainLanding/mainLanding.ui
     src/runningLaneStats/runningLaneStats.h
     src/runningLaneStats/runningLaneStats.cpp
     src/runningLaneStats/runningLaneStats.ui

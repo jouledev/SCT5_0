@@ -2,15 +2,12 @@
 
 #include <QApplication>
 #include <QWidget>
-#include <QPushButton>
-#include <QVBoxLayout>
 #include <QFont>
 #include <QFontDatabase>
 
 #include "Core/utils.h"
 #include "Forms/desktop.h"
-#include "settingsDialog/settingsDialog.h"
-#include "timingScreen/timingScreen.h"
+#include "mainLanding/mainLanding.h"
 
 
 int main(int argc, char *argv[]) {
@@ -46,44 +43,13 @@ int main(int argc, char *argv[]) {
     // 3. Create the full-screen main "desktop"
     std::unique_ptr<QWidget> poMainDesktop = Forms::desktop::createMainDesktop();
 
-    // 4. Create the buttons
-    QPushButton *settingsButton = new QPushButton("Open Settings", poMainDesktop.get());
-    QPushButton *timingButton = new QPushButton("Open Timing", poMainDesktop.get());
-    QPushButton *exitButton = new QPushButton("Exit Application", poMainDesktop.get());
-
-    // Give the buttons an explicit size so they look good on screen
-    settingsButton->setFixedSize(250, 60);
-    timingButton->setFixedSize(250, 60);
-    exitButton->setFixedSize(250, 60);
-
-    // 5. Settings button: open the settings form (it's modal - see settingsDialog.cpp)
-    QObject::connect(settingsButton, &QPushButton::clicked, [&poMainDesktop]() {
-        settingsDialog::settingsDialog *settings = new settingsDialog::settingsDialog(poMainDesktop.get());
-        settings->open();     // deletes itself when closed
-    });
-
-    // 6. Timing button: open the full-screen timing screen
-    QObject::connect(timingButton, &QPushButton::clicked, [&poMainDesktop]() {
-        timingScreen::timingScreen *timing = new timingScreen::timingScreen(poMainDesktop.get());
-        timing->open();             // deletes itself when closed
-    });
-
-    // 7. Exit button: quit Qt's event loop
-    QObject::connect(exitButton, &QPushButton::clicked, &app, &QCoreApplication::quit);
-
-    // 8. Arrange the buttons vertically in the center of the screen
-    QVBoxLayout *layout = new QVBoxLayout(poMainDesktop.get());
-    layout->addStretch();               // Push content toward center from top
-    layout->addWidget(settingsButton, 0, Qt::AlignCenter);
-    layout->addSpacing(20);             // Space between buttons
-    layout->addWidget(timingButton, 0, Qt::AlignCenter);
-    layout->addSpacing(20);
-    layout->addWidget(exitButton, 0, Qt::AlignCenter);
-    layout->addStretch();               // Push content toward center from bottom
-
-    // 9. Display full-screen and run
+    // 4. Show the desktop full-screen, then the landing screen on top of it
     poMainDesktop->showFullScreen();
 
+    mainLanding::mainLanding *landing = new mainLanding::mainLanding(poMainDesktop.get());
+    landing->open();
+
+    // 5. Run until the landing screen's Exit button quits the event loop
     int result = app.exec();
 
     // After app.exec() finishes (when quit is called): clear the screen before exiting
