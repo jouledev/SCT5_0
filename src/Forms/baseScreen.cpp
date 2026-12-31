@@ -16,6 +16,7 @@ Forms::baseScreen::baseScreen(QWidget *host, bool useDefaultLook)
         setStyleSheet(
             "Forms--baseScreen { background-color: #202020; }"
             "QLabel { color: #ffffff; background: transparent; }"
+            "QLCDNumber { color: #ffffff; }"    // digits: otherwise black on the dark background
             "QPushButton {"
             "   background-color: #444444;"
             "   color: #ffffff;"

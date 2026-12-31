@@ -27,9 +27,9 @@
      <colorrole role="Window">
       <brush brushstyle="SolidPattern">
        <color alpha="255">
-        <red>239</red>
-        <green>239</green>
-        <blue>239</blue>
+        <red>38</red>
+        <green>162</green>
+        <blue>105</blue>
        </color>
       </brush>
      </colorrole>
@@ -49,6 +49,9 @@
   </property>
   <property name="windowTitle">
    <string>Main</string>
+  </property>
+  <property name="autoFillBackground">
+   <bool>true</bool>
   </property>
   <layout class="QVBoxLayout" name="mainLayout">
    <item>

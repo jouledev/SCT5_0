@@ -12,20 +12,17 @@ namespace mainLanding
         : Forms::baseScreen(host, false),   // false: none of baseScreen's dark look
           ui(new Ui::mainLanding)
     {
-        // 1. Look: the green background, with Qt's normal button style.
-        //    (baseScreen's dark look is switched off above.)
-        setAutoFillBackground(true);
-
-        // 2. Create a container widget for the Designer layout
+        // 1. Create a container widget for the Designer layout
         QWidget *contentWidget = new QWidget(this);
 
-        // 3. Set up the Designer layout on that container
+        // 2. Set up the Designer layout on that container. The green background
+        //    is set there too (the form's palette and autoFillBackground).
         ui->setupUi(contentWidget);
 
-        // 4. Fill the screen with it
+        // 3. Fill the screen with it
         contentLayout->addWidget(contentWidget);
 
-        // 5. Buttons
+        // 4. Buttons
         connect(ui->settingsButton, &QPushButton::clicked, this, &mainLanding::openSettings);
         connect(ui->timingButton, &QPushButton::clicked, this, &mainLanding::openTiming);
         connect(ui->exitButton, &QPushButton::clicked, qApp, &QCoreApplication::quit);

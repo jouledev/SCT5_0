@@ -7,12 +7,16 @@ drawing full-screen with eglfs (no X or Wayland).
 
 ```
 src/
-  main.cpp            start-up, main desktop and its buttons
+  main.cpp            start-up: display backend, fonts, main desktop, opens the landing screen
   Core/               non-UI code (namespace Core)
   Forms/              dialog/screen framework: desktop, baseDialog, baseScreen (namespace Forms)
+  mainLanding/        landing screen and its buttons: Settings, Timing, Exit (namespace mainLanding)
   runningLaneStats/   lane statistics panel (namespace runningLaneStats)
   settingsDialog/     settings dialog (namespace settingsDialog)
   timingScreen/       full-screen timing display (namespace timingScreen)
+resources/
+  resources.qrc       list of files built into the app
+  fonts/              Noto Sans, the app's default font (licence: OFL.txt)
 ```
 
 Includes are written relative to `src/`, e.g. `#include "Forms/baseDialog.h"`.
