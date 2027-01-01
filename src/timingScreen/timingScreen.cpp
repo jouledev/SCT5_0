@@ -75,5 +75,6 @@ namespace timingScreen
     {
         lane.panel->setLapsCompleted(lane.timer.lapsCompleted());
         lane.panel->setLastLap(QString::fromStdString(lane.timer.lastLapText()));
+        lane.panel->setBestLap(QString::fromStdString(lane.timer.bestLapText()));
     }
 }

@@ -19,9 +19,10 @@ Last updated: 2027-01-01
 |---|---|
 | Landing screen | Working: Settings, Timing and Exit buttons |
 | Lap timing logic | Working, tested on its own |
-| Timing screen, 1 to 6 scaling lanes | Written; not yet confirmed on Ubuntu or the Pi |
-| 80 px strip for options on the timing screen | Written; not yet confirmed. Holds only the Close button |
-| Lane colour bar and coloured digits | Written; not yet confirmed |
+| Timing screen, 1 to 6 scaling lanes | Working |
+| 80 px strip for options on the timing screen | Working. Holds only the Close button |
+| Lane colour bar and coloured digits | Working. Lighter digit shades may be revisited |
+| Best lap time, and blocks sized to their digits | Written; not yet confirmed on screen |
 | Settings dialog | Opens, but OK and Cancel do nothing and there are no settings |
 | Triggers | Keyboard only, for testing and demos |
 
@@ -30,8 +31,8 @@ Last updated: 2027-01-01
 ### Lap timing
 
 - The first trigger starts a lane's first lap. Each later one completes a lap and starts the next.
-- Closing the timing screen clears all laps and times.
-- Last lap time has 5 digits:
+- Closing the timing screen clears all laps and times, including the best lap.
+- Last and best lap times have 5 digits:
 
 | Shown | Meaning |
 |---|---|
@@ -48,7 +49,10 @@ Last updated: 2027-01-01
 ### Timing screen
 
 - The number of lanes is `laneCount` in `mainLanding.cpp` (currently 2), until it moves to Settings.
-- Lanes share the height equally, with lane 1 at the top. Digits and captions scale to fit.
+- Lanes share the height equally, with lane 1 at the top. Everything scales to fit.
+- Each lane shows three blocks: laps, last lap time and best lap time (70% of the height of the others).
+  Blocks are only as wide as their digits. The space to the right is left blank for now.
+- Captions sit across the top border of their blocks, so the blocks can be taller.
 - The bottom strip (`bottomBar`) is 80 px high on every screen size.
 - Each lane has a colour bar on the left and digits in the same colour, lightened where needed to be readable.
 - Default colours, from lane 1 (the lists are in `Core/laneColours.cpp`):
@@ -127,7 +131,7 @@ Roughly in order. Nothing here is started.
 - **Finished device:** start the app as a system service that takes over the console, so there is no
   login prompt behind it. Also deal with Ctrl+Alt+Del and Alt+F2, and never log the console in automatically.
 - **Designer:** keep the name `lanesLayout` in `timingScreen.ui`, as the code adds the lanes to it.
-  Caption sizes in `runningLaneStats.ui` are set by the code.
+  In `runningLaneStats.ui`, change text and style only: the code sets positions and sizes.
 
 ## 8. Licensing
 
@@ -163,6 +167,7 @@ Also check: Wi-Fi and Bluetooth firmware licences, Raspberry Pi trademark rules,
 - Is the clock module standard or optional?
 - Can customers change the lane colours? Clubs vary, so this probably belongs in Settings.
 - "Mostly" by colour: what else identifies a lane (number, driver name)?
+- Set lane colours through Qt's palette instead of style sheets? Proposed; colours now seen and accepted, so ready to decide.
 - Is 800x600 the right minimum?
 - What goes in the bottom strip and the header?
 - Build and test on Windows through WSL, or keep building only on Ubuntu?
