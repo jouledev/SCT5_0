@@ -42,8 +42,11 @@ namespace mainLanding
 
     void mainLanding::openTiming()
     {
+        // How many lanes to show: 1 to 6. Will come from the settings dialog later.
+        const int laneCount = 2;
+
         // Full-screen, on top of this one; deletes itself when closed
-        timingScreen::timingScreen *timing = new timingScreen::timingScreen(this);
+        timingScreen::timingScreen *timing = new timingScreen::timingScreen(this, laneCount);
         timing->open();
     }
 }

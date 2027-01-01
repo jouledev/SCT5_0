@@ -1,3 +1,8 @@
+/****************************************************************************
+ * runningLaneStats
+ * Panel showing one lane's live statistics: laps completed and last lap time.
+ ****************************************************************************/
+
 #pragma once
 #include <QWidget>
 
@@ -19,6 +24,10 @@ namespace runningLaneStats
 
         void setLapsCompleted(int laps);
         void setLastLap(const QString &text);   // e.g. "12.345" (see Core::laneTimer::lastLapText)
+
+    protected:
+        // Scales the captions to suit the panel's height. (The digits scale by themselves.)
+        void resizeEvent(QResizeEvent *event);
 
     private:
         Ui::runningLaneStats *ui;

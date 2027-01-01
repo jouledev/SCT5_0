@@ -1,3 +1,8 @@
+/****************************************************************************
+ * mainLanding
+ * The landing screen shown at start-up: Settings, Timing and Exit buttons.
+ ****************************************************************************/
+
 #pragma once
 #include "Forms/baseScreen.h"
 

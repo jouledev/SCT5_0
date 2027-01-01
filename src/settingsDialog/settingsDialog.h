@@ -1,3 +1,8 @@
+/****************************************************************************
+ * settingsDialog
+ * The application settings dialog (modal).
+ ****************************************************************************/
+
 #pragma once
 #include "Forms/baseDialog.h"
 

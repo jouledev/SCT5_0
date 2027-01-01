@@ -1,3 +1,8 @@
+/****************************************************************************
+ * baseDialog
+ * Base class for all on-screen dialogs: title bar, dragging, modal or not.
+ ****************************************************************************/
+
 #pragma once
 
 #include <QWidget>

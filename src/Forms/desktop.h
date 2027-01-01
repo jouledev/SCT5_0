@@ -1,3 +1,8 @@
+/****************************************************************************
+ * desktop
+ * Creates the full-screen main desktop that everything else sits on.
+ ****************************************************************************/
+
 #pragma once
 
 #include <memory>

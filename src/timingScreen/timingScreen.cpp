@@ -3,7 +3,7 @@
 
 namespace timingScreen
 {
-    timingScreen::timingScreen(QWidget *host)
+    timingScreen::timingScreen(QWidget *host, int laneCount)
         : Forms::baseScreen(host),
           ui(new Ui::timingScreen)
     {
@@ -16,14 +16,25 @@ namespace timingScreen
         // 3. Fill the screen with it
         contentLayout->addWidget(contentWidget);
 
-        // The two lane panels from the .ui are ui->lane1Stats and ui->lane2Stats
-
         // 4. Close button (bottom right): close the screen and return to the desktop
         connect(ui->closeButton, &QPushButton::clicked, this, &QWidget::close);
 
-        // 5. Start the clock, and show the lanes with no laps yet
+        // 5. Add a panel for each lane, sharing the height equally, with no laps yet
+        if (laneCount < 1)
+            laneCount = 1;
+        if (laneCount > maxLanes)
+            laneCount = maxLanes;
+
+        for (int i = 0; i < laneCount; i++) {
+            laneInfo lane;
+            lane.panel = new runningLaneStats::runningLaneStats(contentWidget);
+            ui->lanesLayout->addWidget(lane.panel, 1);
+            showStats(lane);
+            lanes.push_back(lane);
+        }
+
+        // 6. Start the clock
         clock.start();
-        showStats();
     }
 
     timingScreen::~timingScreen()
@@ -33,34 +44,30 @@ namespace timingScreen
 
     void timingScreen::keyPressEvent(QKeyEvent *event)
     {
-        // Holding a key down sends repeated presses: only the first one counts
-        if (event->key() == Qt::Key_1 || event->key() == Qt::Key_2) {
+        // Keys for lanes that aren't showing do nothing.
+        // Holding a key down sends repeated presses: only the first one counts.
+        const int laneNumber = event->key() - Qt::Key_0;
+        if (laneNumber >= 1 && laneNumber <= (int)lanes.size()) {
             if (!event->isAutoRepeat())
-                laneTriggered(event->key() == Qt::Key_1 ? 1 : 2);
+                laneTriggered(laneNumber);
             return;
         }
 
         Forms::baseScreen::keyPressEvent(event);
     }
 
-    void timingScreen::laneTriggered(int lane)
+    void timingScreen::laneTriggered(int laneNumber)
     {
         const qint64 now = clock.elapsed();     // read first, so the display work can't delay it
 
-        if (lane == 1)
-            lane1Timer.trigger(now);
-        else
-            lane2Timer.trigger(now);
-
-        showStats();
+        laneInfo &lane = lanes[laneNumber - 1];
+        lane.timer.trigger(now);
+        showStats(lane);
     }
 
-    void timingScreen::showStats()
+    void timingScreen::showStats(const laneInfo &lane)
     {
-        ui->lane1Stats->setLapsCompleted(lane1Timer.lapsCompleted());
-        ui->lane1Stats->setLastLap(QString::fromStdString(lane1Timer.lastLapText()));
-
-        ui->lane2Stats->setLapsCompleted(lane2Timer.lapsCompleted());
-        ui->lane2Stats->setLastLap(QString::fromStdString(lane2Timer.lastLapText()));
+        lane.panel->setLapsCompleted(lane.timer.lapsCompleted());
+        lane.panel->setLastLap(QString::fromStdString(lane.timer.lastLapText()));
     }
 }

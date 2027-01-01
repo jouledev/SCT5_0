@@ -23,4 +23,18 @@ namespace runningLaneStats
     {
         ui->lcdNumber_2->display(text);
     }
+
+    void runningLaneStats::resizeEvent(QResizeEvent *event)
+    {
+        QWidget::resizeEvent(event);
+
+        // In pixels, so the captions take the same share of the panel on any monitor.
+        // This replaces the size set in Designer; bold and underline are kept.
+        const int captionHeight = qBound(13, height() / 7, 32);
+
+        QFont captionFont = ui->label->font();
+        captionFont.setPixelSize(captionHeight);
+        ui->label->setFont(captionFont);
+        ui->label_2->setFont(captionFont);
+    }
 }
