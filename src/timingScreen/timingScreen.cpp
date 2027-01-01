@@ -1,6 +1,8 @@
 #include "timingScreen.h"
 #include "ui_timingScreen.h"   // Generated automatically by CMake from timingScreen.ui
 
+#include "Core/laneColours.h"
+
 namespace timingScreen
 {
     timingScreen::timingScreen(QWidget *host, int laneCount)
@@ -29,6 +31,10 @@ namespace timingScreen
             laneInfo lane;
             lane.panel = new runningLaneStats::runningLaneStats(contentWidget);
             ui->lanesLayout->addWidget(lane.panel, 1);
+
+            const Core::laneColour colour = Core::defaultLaneColour(laneCount, i + 1);
+            lane.panel->setColours(colour.bar, colour.digits);
+
             showStats(lane);
             lanes.push_back(lane);
         }

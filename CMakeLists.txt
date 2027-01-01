@@ -55,6 +55,8 @@ add_executable(SCT5_0
     src/main.cpp
     src/Core/utils.h
     src/Core/utils.cpp
+    src/Core/laneColours.h
+    src/Core/laneColours.cpp
     src/Core/laneTimer.h
     src/Core/laneTimer.cpp
     src/Forms/desktop.h

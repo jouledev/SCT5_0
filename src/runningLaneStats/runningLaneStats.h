@@ -1,6 +1,6 @@
 /****************************************************************************
  * runningLaneStats
- * Panel showing one lane's live statistics: laps completed and last lap time.
+ * Panel showing one lane's laps completed and last lap time, in its lane colour.
  ****************************************************************************/
 
 #pragma once
@@ -22,11 +22,14 @@ namespace runningLaneStats
         explicit runningLaneStats(QWidget *parent = nullptr);
         ~runningLaneStats();
 
+        // Colours for the bar on the left and for the digits, as "#rrggbb"
+        void setColours(const QString &bar, const QString &digits);
+
         void setLapsCompleted(int laps);
         void setLastLap(const QString &text);   // e.g. "12.345" (see Core::laneTimer::lastLapText)
 
     protected:
-        // Scales the captions to suit the panel's height. (The digits scale by themselves.)
+        // Scales the captions and colour bar to suit the panel. (The digits scale by themselves.)
         void resizeEvent(QResizeEvent *event);
 
     private:

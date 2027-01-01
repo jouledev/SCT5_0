@@ -7,7 +7,7 @@ Last updated: 2027-01-01
 
 ## 1. The product
 
-- A lap timer for 1 to 6 lanes. (Assumed to be for slot cars: to be confirmed.)
+- A slot car lap timer for 1 to 6 lanes.
 - Runs full-screen on a Raspberry Pi 3B or later, with no desktop behind it.
 - To be sold as a **ready-made device**.
 - **No touchscreen support.** A USB keyboard and mouse are mandatory.
@@ -21,6 +21,7 @@ Last updated: 2027-01-01
 | Lap timing logic | Working, tested on its own |
 | Timing screen, 1 to 6 scaling lanes | Written; not yet confirmed on Ubuntu or the Pi |
 | 80 px strip for options on the timing screen | Written; not yet confirmed. Holds only the Close button |
+| Lane colour bar and coloured digits | Written; not yet confirmed |
 | Settings dialog | Opens, but OK and Cancel do nothing and there are no settings |
 | Triggers | Keyboard only, for testing and demos |
 
@@ -49,7 +50,17 @@ Last updated: 2027-01-01
 - The number of lanes is `laneCount` in `mainLanding.cpp` (currently 2), until it moves to Settings.
 - Lanes share the height equally, with lane 1 at the top. Digits and captions scale to fit.
 - The bottom strip (`bottomBar`) is 80 px high on every screen size.
-- Panels don't show a lane number yet. They will need some identification once they can change places.
+- Each lane has a colour bar on the left and digits in the same colour, lightened where needed to be readable.
+- Default colours, from lane 1 (the lists are in `Core/laneColours.cpp`):
+
+| Lanes | Colours |
+|---|---|
+| 2 | White, red |
+| 4 | Red, white, blue, yellow |
+| 6 | Red, white, green, orange, blue, yellow |
+
+  1, 3 and 5 lanes use the start of the next list up. Other common choices: yellow, blue for 2 lanes;
+  yellow, blue, white, red for 4.
 
 ## 4. Decisions
 
@@ -60,6 +71,7 @@ Last updated: 2027-01-01
 | Lap times never use the date clock | The date can jump when it is corrected |
 | Panels will choose what to show from the space they have, not the number of lanes | Six lanes on a large monitor can then show more than six on a small one |
 | Spare space goes to bigger digits first, then history | The screen is likely to be read from across the track |
+| Lanes are identified mostly by colour | Matches how slot car tracks mark their lanes |
 | Each header starts with a short flowerbox, kept up to date | Quick description of each class |
 
 ## 5. Planned
@@ -70,7 +82,7 @@ Roughly in order. Nothing here is started.
    Panel levels: compact (one row), medium (some laps), full (as much history as fits).
 2. **Panels that slide as positions change.**
    - A container positions the panels itself and animates them.
-   - Panels need a solid background, and something to identify the lane.
+   - Panels need a solid background.
    - Rank by laps completed, then by who got there first. Reorder only when a car crosses the line.
    - Try it early on the Pi 3B: a two-lane swap redraws most of the screen.
 3. **Settings:** working OK and Cancel, and the number of lanes.
@@ -95,6 +107,8 @@ Roughly in order. Nothing here is started.
 - The app currently records whole milliseconds, so a lap can be out by up to 1 ms from rounding.
 - The Pi's crystal is typically within some tens of parts per million (at 50 ppm, 0.5 ms in 10 s).
   All lanes share it, so comparisons between them are barely affected.
+- Keyboard lap times come out mostly even. Likely cause: the USB keyboard is only read every few
+  milliseconds (often 8), not the timer. With GPIO, odd and even should be about equal: check this.
 
 ### Optional clock module (DS3231)
 
@@ -147,7 +161,8 @@ Also check: Wi-Fi and Bluetooth firmware licences, Raspberry Pi trademark rules,
 
 - Which lane sensor?
 - Is the clock module standard or optional?
-- How are lanes identified: number, colour or driver name?
+- Can customers change the lane colours? Clubs vary, so this probably belongs in Settings.
+- "Mostly" by colour: what else identifies a lane (number, driver name)?
 - Is 800x600 the right minimum?
 - What goes in the bottom strip and the header?
 - Build and test on Windows through WSL, or keep building only on Ubuntu?

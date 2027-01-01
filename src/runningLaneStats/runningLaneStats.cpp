@@ -14,6 +14,15 @@ namespace runningLaneStats
         delete ui;
     }
 
+    void runningLaneStats::setColours(const QString &bar, const QString &digits)
+    {
+        // The thin outline keeps a dark bar visible on the dark background
+        ui->colourBar->setStyleSheet("background-color: " + bar + "; border: 1px solid #808080;");
+
+        ui->lcdNumber->setStyleSheet("color: " + digits + ";");
+        ui->lcdNumber_2->setStyleSheet("color: " + digits + ";");
+    }
+
     void runningLaneStats::setLapsCompleted(int laps)
     {
         ui->lcdNumber->display(laps);
@@ -36,5 +45,8 @@ namespace runningLaneStats
         captionFont.setPixelSize(captionHeight);
         ui->label->setFont(captionFont);
         ui->label_2->setFont(captionFont);
+
+        // Colour bar: 16 pixels wide on an 800 pixel screen, 38 on a 1920 one
+        ui->colourBar->setFixedWidth(qBound(12, width() / 49, 40));
     }
 }
