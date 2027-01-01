@@ -20,10 +20,47 @@ namespace timingScreen
 
         // 4. Close button (bottom right): close the screen and return to the desktop
         connect(ui->closeButton, &QPushButton::clicked, this, &QWidget::close);
+
+        // 5. Start the clock, and show the lanes with no laps yet
+        clock.start();
+        showStats();
     }
 
     timingScreen::~timingScreen()
     {
         delete ui;
+    }
+
+    void timingScreen::keyPressEvent(QKeyEvent *event)
+    {
+        // Holding a key down sends repeated presses: only the first one counts
+        if (event->key() == Qt::Key_1 || event->key() == Qt::Key_2) {
+            if (!event->isAutoRepeat())
+                laneTriggered(event->key() == Qt::Key_1 ? 1 : 2);
+            return;
+        }
+
+        Forms::baseScreen::keyPressEvent(event);
+    }
+
+    void timingScreen::laneTriggered(int lane)
+    {
+        const qint64 now = clock.elapsed();     // read first, so the display work can't delay it
+
+        if (lane == 1)
+            lane1Timer.trigger(now);
+        else
+            lane2Timer.trigger(now);
+
+        showStats();
+    }
+
+    void timingScreen::showStats()
+    {
+        ui->lane1Stats->setLapsCompleted(lane1Timer.lapsCompleted());
+        ui->lane1Stats->setLastLap(QString::fromStdString(lane1Timer.lastLapText()));
+
+        ui->lane2Stats->setLapsCompleted(lane2Timer.lapsCompleted());
+        ui->lane2Stats->setLastLap(QString::fromStdString(lane2Timer.lastLapText()));
     }
 }

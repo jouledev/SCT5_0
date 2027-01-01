@@ -17,6 +17,9 @@ namespace runningLaneStats
         explicit runningLaneStats(QWidget *parent = nullptr);
         ~runningLaneStats();
 
+        void setLapsCompleted(int laps);
+        void setLastLap(const QString &text);   // e.g. "12.345" (see Core::laneTimer::lastLapText)
+
     private:
         Ui::runningLaneStats *ui;
     };

@@ -13,4 +13,14 @@ namespace runningLaneStats
     {
         delete ui;
     }
+
+    void runningLaneStats::setLapsCompleted(int laps)
+    {
+        ui->lcdNumber->display(laps);
+    }
+
+    void runningLaneStats::setLastLap(const QString &text)
+    {
+        ui->lcdNumber_2->display(text);
+    }
 }
