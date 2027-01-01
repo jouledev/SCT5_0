@@ -1,3 +1,5 @@
+#include <QFontMetrics>
+
 #include "runningLaneStats.h"
 #include "ui_runningLaneStats.h"   // Generated automatically by CMake from runningLaneStats.ui
 
@@ -47,27 +49,23 @@ namespace runningLaneStats
         return lcd->digitCount() * (5 + gap) + gap;
     }
 
-    // Place a block and its caption, with the block's bottom left corner at
-    // (left, bottom). Returns the block's right-hand edge.
-    static int placeBlock(QLCDNumber *lcd, QLabel *caption, int left, int bottom, int blockHeight)
+    // Place a block with its bottom left corner at (left, bottom), and its
+    // caption and digits inside it. Returns the block's right-hand edge.
+    static int placeBlock(QFrame *block, QLabel *caption, QLCDNumber *lcd,
+                          int left, int bottom, int blockHeight, int captionWidth)
     {
-        const int captionInset = 6;     // from the block's left edge
+        const int border = 1;
+        const int captionInset = 5;     // from the bottom of the block
 
-        // The caption sits across the block's top border, half in and half out.
-        // Keep the digits clear of the half that's inside.
-        int space = caption->height() / 2 + 1;
-        if (space < blockHeight / 12)
-            space = blockHeight / 12;
-        const int digitHeight = blockHeight - 2 * space;
+        // As wide as the caption and the digits need
+        const int digitHeight = blockHeight * 10 / 12;
+        const int lcdWidth = digitHeight * digitsWidth(lcd) / 10 + 1;
+        const int blockWidth = captionWidth + lcdWidth + border;
+        block->setGeometry(left, bottom - blockHeight, blockWidth, blockHeight);
 
-        // As wide as the digits need, but never narrower than the caption
-        int blockWidth = digitHeight * digitsWidth(lcd) / 10 + 1;
-        if (blockWidth < caption->width() + 2 * captionInset)
-            blockWidth = caption->width() + 2 * captionInset;
-
-        const int top = bottom - blockHeight;
-        lcd->setGeometry(left, top, blockWidth, blockHeight);
-        caption->move(left + captionInset, top - caption->height() / 2);
+        // From here on, positions are within the block
+        caption->setGeometry(border, border, captionWidth - border, blockHeight - border - captionInset);
+        lcd->setGeometry(captionWidth, 0, lcdWidth, blockHeight);
 
         return left + blockWidth;
     }
@@ -84,31 +82,37 @@ namespace runningLaneStats
         const int barWidth = qBound(18, width() / 33, 60);
         ui->colourBar->setGeometry(margin, 0, barWidth, height());
 
-        // 2. The tallest the blocks can be and still fit across the panel
+        // 2. Captions: sized in pixels to suit the panel, up to 17 on an 800 pixel
+        //    screen and 43 on a 1920 one. (This replaces the font size set in Designer.)
+        QFont captionFont = ui->lapsCaption->font();
+        captionFont.setPixelSize(qBound(12, height() / 8, qMax(12, width() / 44)));
+        ui->lapsCaption->setFont(captionFont);
+        ui->lastLapCaption->setFont(captionFont);
+        ui->bestLapCaption->setFont(captionFont);
+
+        // The captions are sideways, so the height of the text is the width they need
+        const int captionWidth = QFontMetrics(captionFont).height() + 2;
+
+        // 3. Block height: the most that fits, both down the panel and across it
         const int left = margin + barWidth + gap;
         const int digitsAcross = digitsWidth(ui->lapsLcd) + digitsWidth(ui->lastLapLcd)
-                               + digitsWidth(ui->bestLapLcd) * bestPercent / 100;
-        const int fitsAcross = (width() - left - margin - 2 * gap) * 12 / digitsAcross;
+                               + (digitsWidth(ui->bestLapLcd) * bestPercent + 99) / 100;   // rounded up
+        const int widthForDigits = width() - left - margin - 2 * gap - 3 * captionWidth
+                                 - 6;     // borders and rounding: 2 pixels a block
 
-        // 3. Captions: sized in pixels to suit the blocks. (This replaces the font
-        //    size set in Designer.) Their top halves need room above the blocks,
-        //    which limits how tall the blocks can be.
-        QFont captionFont = ui->lapsCaption->font();
-        captionFont.setPixelSize(qBound(12, qMin(height(), fitsAcross) / 8, 28));
-        for (QLabel *caption : { ui->lapsCaption, ui->lastLapCaption, ui->bestLapCaption }) {
-            caption->setFont(captionFont);
-            caption->adjustSize();
-        }
-
-        const int fitsDown = height() - ui->lapsCaption->height() / 2 - 1;
+        const int fitsAcross = widthForDigits * 12 / digitsAcross;
+        const int fitsDown = height() - 2;
         const int blockHeight = qMin(fitsDown, fitsAcross);
 
         // 4. Place the blocks from the left, with their bottom edges in line, and
         //    centred down the panel. Any space to the right is left blank.
-        const int bottom = height() - (fitsDown - blockHeight) / 2;
+        const int bottom = (height() + blockHeight) / 2;
 
-        int x = placeBlock(ui->lapsLcd, ui->lapsCaption, left, bottom, blockHeight);
-        x = placeBlock(ui->lastLapLcd, ui->lastLapCaption, x + gap, bottom, blockHeight);
-        placeBlock(ui->bestLapLcd, ui->bestLapCaption, x + gap, bottom, blockHeight * bestPercent / 100);
+        int x = placeBlock(ui->lapsBlock, ui->lapsCaption, ui->lapsLcd,
+                           left, bottom, blockHeight, captionWidth);
+        x = placeBlock(ui->lastLapBlock, ui->lastLapCaption, ui->lastLapLcd,
+                       x + gap, bottom, blockHeight, captionWidth);
+        placeBlock(ui->bestLapBlock, ui->bestLapCaption, ui->bestLapLcd,
+                   x + gap, bottom, blockHeight * bestPercent / 100, captionWidth);
     }
 }

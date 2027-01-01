@@ -11,7 +11,7 @@ Decisions, plans and current state: [docs/PROJECT.md](docs/PROJECT.md).
 src/
   main.cpp            start-up: display backend, fonts, main desktop, opens the landing screen
   Core/               non-UI code (namespace Core)
-  Forms/              dialog/screen framework: desktop, baseDialog, baseScreen (namespace Forms)
+  Forms/              dialog/screen framework: desktop, baseDialog, baseScreen, verticalLabel (namespace Forms)
   mainLanding/        landing screen and its buttons: Settings, Timing, Exit (namespace mainLanding)
   runningLaneStats/   lane statistics panel (namespace runningLaneStats)
   settingsDialog/     settings dialog (namespace settingsDialog)

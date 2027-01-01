@@ -65,6 +65,8 @@ add_executable(SCT5_0
     src/Forms/baseDialog.cpp
     src/Forms/baseScreen.h
     src/Forms/baseScreen.cpp
+    src/Forms/verticalLabel.h
+    src/Forms/verticalLabel.cpp
     src/mainLanding/mainLanding.h
     src/mainLanding/mainLanding.cpp
     src/mainLanding/mainLanding.ui

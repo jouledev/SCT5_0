@@ -13,9 +13,6 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <property name="styleSheet">
-   <string notr="true">QLabel { background-color: #202020; padding: 0px 4px; }</string>
-  </property>
   <widget class="QFrame" name="colourBar">
    <property name="geometry">
     <rect>
@@ -26,121 +23,185 @@
     </rect>
    </property>
   </widget>
-  <widget class="QLCDNumber" name="lapsLcd">
+  <widget class="QFrame" name="lapsBlock">
    <property name="geometry">
     <rect>
      <x>42</x>
-     <y>40</y>
-     <width>165</width>
-     <height>104</height>
+     <y>34</y>
+     <width>175</width>
+     <height>92</height>
     </rect>
    </property>
-   <property name="smallDecimalPoint">
-    <bool>false</bool>
+   <property name="frameShape">
+    <enum>QFrame::Box</enum>
    </property>
-   <property name="digitCount">
-    <number>3</number>
+   <property name="frameShadow">
+    <enum>QFrame::Raised</enum>
    </property>
-   <property name="segmentStyle">
-    <enum>QLCDNumber::Filled</enum>
-   </property>
+   <widget class="Forms::verticalLabel" name="lapsCaption">
+    <property name="geometry">
+     <rect>
+      <x>1</x>
+      <y>1</y>
+      <width>28</width>
+      <height>86</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>LAPS</string>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lapsLcd">
+    <property name="geometry">
+     <rect>
+      <x>29</x>
+      <y>0</y>
+      <width>145</width>
+      <height>92</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="smallDecimalPoint">
+     <bool>false</bool>
+    </property>
+    <property name="digitCount">
+     <number>3</number>
+    </property>
+    <property name="segmentStyle">
+     <enum>QLCDNumber::Filled</enum>
+    </property>
+   </widget>
   </widget>
-  <widget class="QLCDNumber" name="lastLapLcd">
+  <widget class="QFrame" name="lastLapBlock">
    <property name="geometry">
     <rect>
-     <x>219</x>
-     <y>40</y>
-     <width>321</width>
-     <height>104</height>
+     <x>229</x>
+     <y>34</y>
+     <width>314</width>
+     <height>92</height>
     </rect>
    </property>
-   <property name="smallDecimalPoint">
-    <bool>true</bool>
+   <property name="frameShape">
+    <enum>QFrame::Box</enum>
    </property>
-   <property name="digitCount">
-    <number>5</number>
+   <property name="frameShadow">
+    <enum>QFrame::Raised</enum>
    </property>
-   <property name="segmentStyle">
-    <enum>QLCDNumber::Filled</enum>
-   </property>
+   <widget class="Forms::verticalLabel" name="lastLapCaption">
+    <property name="geometry">
+     <rect>
+      <x>1</x>
+      <y>1</y>
+      <width>28</width>
+      <height>86</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>LAST</string>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lastLapLcd">
+    <property name="geometry">
+     <rect>
+      <x>29</x>
+      <y>0</y>
+      <width>284</width>
+      <height>92</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="smallDecimalPoint">
+     <bool>true</bool>
+    </property>
+    <property name="digitCount">
+     <number>5</number>
+    </property>
+    <property name="segmentStyle">
+     <enum>QLCDNumber::Filled</enum>
+    </property>
+   </widget>
   </widget>
-  <widget class="QLCDNumber" name="bestLapLcd">
+  <widget class="QFrame" name="bestLapBlock">
    <property name="geometry">
     <rect>
-     <x>552</x>
-     <y>72</y>
-     <width>225</width>
-     <height>72</height>
+     <x>555</x>
+     <y>62</y>
+     <width>224</width>
+     <height>64</height>
     </rect>
    </property>
-   <property name="smallDecimalPoint">
-    <bool>true</bool>
+   <property name="frameShape">
+    <enum>QFrame::Box</enum>
    </property>
-   <property name="digitCount">
-    <number>5</number>
+   <property name="frameShadow">
+    <enum>QFrame::Raised</enum>
    </property>
-   <property name="segmentStyle">
-    <enum>QLCDNumber::Filled</enum>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lapsCaption">
-   <property name="geometry">
-    <rect>
-     <x>48</x>
-     <y>27</y>
-     <width>150</width>
-     <height>26</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>14</pointsize>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>Laps</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lastLapCaption">
-   <property name="geometry">
-    <rect>
-     <x>225</x>
-     <y>27</y>
-     <width>130</width>
-     <height>26</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>14</pointsize>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>Last lap time</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="bestLapCaption">
-   <property name="geometry">
-    <rect>
-     <x>558</x>
-     <y>59</y>
-     <width>130</width>
-     <height>26</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>14</pointsize>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>Best lap time</string>
-   </property>
+   <widget class="Forms::verticalLabel" name="bestLapCaption">
+    <property name="geometry">
+     <rect>
+      <x>1</x>
+      <y>1</y>
+      <width>28</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>BEST</string>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="bestLapLcd">
+    <property name="geometry">
+     <rect>
+      <x>29</x>
+      <y>0</y>
+      <width>194</width>
+      <height>64</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="smallDecimalPoint">
+     <bool>true</bool>
+    </property>
+    <property name="digitCount">
+     <number>5</number>
+    </property>
+    <property name="segmentStyle">
+     <enum>QLCDNumber::Filled</enum>
+    </property>
+   </widget>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Forms::verticalLabel</class>
+   <extends>QLabel</extends>
+   <header>Forms/verticalLabel.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

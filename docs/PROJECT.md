@@ -22,7 +22,8 @@ Last updated: 2027-01-01
 | Timing screen, 1 to 6 scaling lanes | Working |
 | 80 px strip for options on the timing screen | Working. Holds only the Close button |
 | Lane colour bar and coloured digits | Working. Lighter digit shades may be revisited |
-| Best lap time, and blocks sized to their digits | Written; not yet confirmed on screen |
+| Best lap time, and blocks sized to their digits | Working. Layout will be developed further |
+| Sideways captions in the blocks | Written; not yet confirmed on screen |
 | Settings dialog | Opens, but OK and Cancel do nothing and there are no settings |
 | Triggers | Keyboard only, for testing and demos |
 
@@ -52,7 +53,8 @@ Last updated: 2027-01-01
 - Lanes share the height equally, with lane 1 at the top. Everything scales to fit.
 - Each lane shows three blocks: laps, last lap time and best lap time (70% of the height of the others).
   Blocks are only as wide as their digits. The space to the right is left blank for now.
-- Captions sit across the top border of their blocks, so the blocks can be taller.
+- Captions (LAPS, LAST, BEST) run up the inside of each block's left border, starting at the bottom.
+  They use width rather than height, which suits many lanes best. `Forms::verticalLabel` draws them.
 - The bottom strip (`bottomBar`) is 80 px high on every screen size.
 - Each lane has a colour bar on the left and digits in the same colour, lightened where needed to be readable.
 - Default colours, from lane 1 (the lists are in `Core/laneColours.cpp`):
@@ -121,6 +123,12 @@ Roughly in order. Nothing here is started.
 - Uses I2C on GPIO 2 and 3, so keep those pins free.
 - Some cheap modules charge the battery, which is unsafe with an ordinary CR2032.
 - Lithium cells may bring extra shipping and labelling rules.
+
+### Drawing load on the Pi 3B
+
+- Not expected to be a concern: the screen is only redrawn when something changes. Not yet measured.
+- Measure when adding anything that moves constantly: sliding panels or a running lap clock.
+- With GPIO timestamps, a slow redraw can delay when a lap appears, but not its time.
 
 ## 7. Development and the Pi
 
