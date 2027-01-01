@@ -3,6 +3,8 @@
 Qt6 Widgets kiosk application for Raspberry Pi (Raspberry Pi OS Lite 64-bit, Pi 3B and later),
 drawing full-screen with eglfs (no X or Wayland).
 
+Decisions, plans and current state: [docs/PROJECT.md](docs/PROJECT.md).
+
 ## Layout
 
 ```
@@ -14,6 +16,8 @@ src/
   runningLaneStats/   lane statistics panel (namespace runningLaneStats)
   settingsDialog/     settings dialog (namespace settingsDialog)
   timingScreen/       full-screen timing display (namespace timingScreen)
+docs/
+  PROJECT.md          project document: decisions, plans and current state
 resources/
   resources.qrc       list of files built into the app
   fonts/              Noto Sans, the app's default font (licence: OFL.txt)
