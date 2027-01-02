@@ -12,7 +12,7 @@ namespace Ui
     class settingsDialog;
 }
 
-namespace settingsDialog
+namespace Forms::settingsDialog
 {
     // The application settings dialog (modal).
     // Its layout lives in settingsDialog.ui: open that in Qt Designer to change it.

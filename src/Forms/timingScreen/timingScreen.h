@@ -11,7 +11,7 @@
 
 #include "Core/laneTimer.h"
 #include "Forms/baseScreen.h"
-#include "runningLaneStats/runningLaneStats.h"
+#include "Forms/runningLaneStats/runningLaneStats.h"
 
 // Forward declare the UI class generated from timingScreen.ui
 namespace Ui
@@ -19,7 +19,7 @@ namespace Ui
     class timingScreen;
 }
 
-namespace timingScreen
+namespace Forms::timingScreen
 {
     // Full-screen timing display, for monitors of 800x600 and up.
     //

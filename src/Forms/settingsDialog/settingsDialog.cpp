@@ -1,7 +1,7 @@
 #include "settingsDialog.h"
 #include "ui_settingsDialog.h"   // Generated automatically by CMake from settingsDialog.ui
 
-namespace settingsDialog
+namespace Forms::settingsDialog
 {
     settingsDialog::settingsDialog(QWidget *host)
         : Forms::baseDialog("Application Settings", true /* modal */, host),

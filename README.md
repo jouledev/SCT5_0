@@ -12,16 +12,18 @@ src/
   main.cpp            start-up: display backend, fonts, main desktop, opens the landing screen
   Core/               non-UI code (namespace Core)
   Forms/              dialog/screen framework: desktop, baseDialog, baseScreen, verticalLabel (namespace Forms)
-  mainLanding/        landing screen and its buttons: Settings, Timing, Exit (namespace mainLanding)
-  runningLaneStats/   lane statistics panel (namespace runningLaneStats)
-  settingsDialog/     settings dialog (namespace settingsDialog)
-  timingScreen/       full-screen timing display (namespace timingScreen)
+    mainLanding/      landing screen and its buttons: Settings, Timing, Exit (namespace Forms::mainLanding)
+    runningLaneStats/ lane statistics panel (namespace Forms::runningLaneStats)
+    settingsDialog/   settings dialog (namespace Forms::settingsDialog)
+    timingScreen/     full-screen timing display (namespace Forms::timingScreen)
 docs/
   PROJECT.md          project document: decisions, plans and current state
 resources/
   resources.qrc       list of files built into the app
   fonts/              Noto Sans, the app's default font (licence: OFL.txt)
 ```
+
+Namespaces match the folders: code in `src/Forms/timingScreen/` is in `Forms::timingScreen`.
 
 Includes are written relative to `src/`, e.g. `#include "Forms/baseDialog.h"`.
 

@@ -3,7 +3,7 @@
 What the product is, what has been decided and why, and what is still to do.
 For folder layout and build commands, see the [README](../README.md).
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 ## 1. The product
 
@@ -78,6 +78,7 @@ Last updated: 2027-01-01
 | Panels will choose what to show from the space they have, not the number of lanes | Six lanes on a large monitor can then show more than six on a small one |
 | Spare space goes to bigger digits first, then history | The screen is likely to be read from across the track |
 | Lanes are identified mostly by colour | Matches how slot car tracks mark their lanes |
+| Namespaces match the folders under `src/` | Easy to find the code from its name, and the other way round |
 | Each header starts with a short flowerbox, kept up to date | Quick description of each class |
 
 ## 5. Planned
@@ -126,8 +127,10 @@ Roughly in order. Nothing here is started.
 
 ### Drawing load on the Pi 3B
 
-- Not expected to be a concern: the screen is only redrawn when something changes. Not yet measured.
-- Measure when adding anything that moves constantly: sliding panels or a running lap clock.
+- Not a concern so far: about 25% of one core at most, while hammering the lane keys (2027-01-02).
+  The screen is only redrawn when something changes.
+- No optimising until something needs it.
+- Measure again when adding anything that moves constantly: sliding panels or a running lap clock.
 - With GPIO timestamps, a slow redraw can delay when a lap appears, but not its time.
 
 ## 7. Development and the Pi

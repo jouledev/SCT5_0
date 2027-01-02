@@ -3,10 +3,10 @@
 #include "mainLanding.h"
 #include "ui_mainLanding.h"     // Generated automatically by CMake from mainLanding.ui
 
-#include "settingsDialog/settingsDialog.h"
-#include "timingScreen/timingScreen.h"
+#include "Forms/settingsDialog/settingsDialog.h"
+#include "Forms/timingScreen/timingScreen.h"
 
-namespace mainLanding
+namespace Forms::mainLanding
 {
     mainLanding::mainLanding(QWidget *host)
         : Forms::baseScreen(host, false),   // false: none of baseScreen's dark look

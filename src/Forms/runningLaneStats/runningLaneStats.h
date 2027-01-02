@@ -12,7 +12,7 @@ namespace Ui
     class runningLaneStats;
 }
 
-namespace runningLaneStats
+namespace Forms::runningLaneStats
 {
     // Panel of live statistics for one running lane.
     // Its blocks and captions are in runningLaneStats.ui: open that in Qt Designer to

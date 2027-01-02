@@ -7,7 +7,7 @@
 
 #include "Core/utils.h"
 #include "Forms/desktop.h"
-#include "mainLanding/mainLanding.h"
+#include "Forms/mainLanding/mainLanding.h"
 
 
 int main(int argc, char *argv[]) {
@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
     // 4. Show the desktop full-screen, then the landing screen on top of it
     poMainDesktop->showFullScreen();
 
-    mainLanding::mainLanding *landing = new mainLanding::mainLanding(poMainDesktop.get());
+    Forms::mainLanding::mainLanding *landing = new Forms::mainLanding::mainLanding(poMainDesktop.get());
     landing->open();
 
     // 5. Run until the landing screen's Exit button quits the event loop

@@ -67,18 +67,18 @@ add_executable(SCT5_0
     src/Forms/baseScreen.cpp
     src/Forms/verticalLabel.h
     src/Forms/verticalLabel.cpp
-    src/mainLanding/mainLanding.h
-    src/mainLanding/mainLanding.cpp
-    src/mainLanding/mainLanding.ui
-    src/runningLaneStats/runningLaneStats.h
-    src/runningLaneStats/runningLaneStats.cpp
-    src/runningLaneStats/runningLaneStats.ui
-    src/settingsDialog/settingsDialog.h
-    src/settingsDialog/settingsDialog.cpp
-    src/settingsDialog/settingsDialog.ui
-    src/timingScreen/timingScreen.h
-    src/timingScreen/timingScreen.cpp
-    src/timingScreen/timingScreen.ui
+    src/Forms/mainLanding/mainLanding.h
+    src/Forms/mainLanding/mainLanding.cpp
+    src/Forms/mainLanding/mainLanding.ui
+    src/Forms/runningLaneStats/runningLaneStats.h
+    src/Forms/runningLaneStats/runningLaneStats.cpp
+    src/Forms/runningLaneStats/runningLaneStats.ui
+    src/Forms/settingsDialog/settingsDialog.h
+    src/Forms/settingsDialog/settingsDialog.cpp
+    src/Forms/settingsDialog/settingsDialog.ui
+    src/Forms/timingScreen/timingScreen.h
+    src/Forms/timingScreen/timingScreen.cpp
+    src/Forms/timingScreen/timingScreen.ui
     resources/resources.qrc
 )
 

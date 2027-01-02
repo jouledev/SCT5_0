@@ -12,7 +12,7 @@ namespace Ui
     class mainLanding;
 }
 
-namespace mainLanding
+namespace Forms::mainLanding
 {
     // The landing screen shown when the app starts. Its layout lives in
     // mainLanding.ui: open that in Qt Designer to add or rearrange controls.

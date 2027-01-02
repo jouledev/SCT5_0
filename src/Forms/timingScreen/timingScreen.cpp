@@ -3,7 +3,7 @@
 
 #include "Core/laneColours.h"
 
-namespace timingScreen
+namespace Forms::timingScreen
 {
     timingScreen::timingScreen(QWidget *host, int laneCount)
         : Forms::baseScreen(host),
